@@ -14,6 +14,7 @@ struct LibraryCellView: View {
 	@Environment(\.horizontalSizeClass) private var horizontalSizeClass
 	@Environment(\.editMode) private var editMode
 	@ObservedObject private var updateManager = UpdateManager.shared
+	@AppStorage(SignedUpdateFlow.automaticallyInstallKey) private var _automaticallyInstall = true
 	@State private var _signedUpdateConfirmation: AppUpdate?
 	@State private var _isSignedUpdateConfirmationPresented = false
 
@@ -27,8 +28,6 @@ struct LibraryCellView: View {
 	
 	var app: AppInfoPresentable
 	var importedUpdate: (AppUpdate) -> Imported?
-	var prepareUpdate: (Signed, AppUpdate, Imported?) -> Void
-	var isPreparingUpdate: Bool
 	@Binding var selectedInfoAppPresenting: AnyApp?
 	@Binding var selectedSigningAppPresenting: SigningRequest?
 	@Binding var selectedInstallAppPresenting: AnyApp?
@@ -115,19 +114,13 @@ struct LibraryCellView: View {
 				selectedInstallAppPresenting = AnyApp(base: app)
 			}
 			if let update = _signedUpdateConfirmation, let signed = app as? Signed {
-				if let imported = importedUpdate(update) {
-					Button(.localized("Re-sign & Update"), systemImage: "signature") {
-						prepareUpdate(signed, update, imported)
-					}
-					.disabled(isPreparingUpdate)
-				} else {
+				if importedUpdate(update) == nil {
 					Button(.localized("Download Update"), systemImage: "arrow.down.circle") {
 						_startUpdateDownload(update)
 					}
-					Button(.localized("Download Update & Re-sign"), systemImage: "signature") {
-						prepareUpdate(signed, update, nil)
-					}
-					.disabled(isPreparingUpdate)
+				}
+				Button(.localized("Sign Update Version"), systemImage: "signature") {
+					SignedUpdateFlow.shared.start(signed, update: update, automaticallyInstall: false)
 				}
 			}
 			Button(.localized("Cancel"), role: .cancel) {}
@@ -187,11 +180,15 @@ extension LibraryCellView {
 	private func _contextActionsExtra(for app: AppInfoPresentable) -> some View {
 		if let update = updateManager.update(for: app) {
 			Button(.localized("Update"), systemImage: "arrow.down.circle") {
-				if app.isSigned {
-					_signedUpdateConfirmation = update
-					_isSignedUpdateConfirmationPresented = true
+				if let signed = app as? Signed {
+					_update(signed, update)
 				} else {
 					_startUpdateDownload(update)
+				}
+			}
+			if let signed = app as? Signed {
+				Button(.localized("Sign Update Version"), systemImage: "signature") {
+					SignedUpdateFlow.shared.start(signed, update: update, automaticallyInstall: false)
 				}
 			}
 		}
@@ -234,27 +231,14 @@ extension LibraryCellView {
 	private func _buttonActions(for app: AppInfoPresentable) -> some View {
 		Group {
 			if let update = updateManager.update(for: app) {
-				if app.isSigned {
-					Button {
-						_signedUpdateConfirmation = update
-						_isSignedUpdateConfirmationPresented = true
-					} label: {
-						FRExpirationPillView(
-							title: .localized("Install"),
-							revoked: certRevoked,
-							expiration: certInfo
-						)
-					}
-				} else {
-					Button {
+				Button {
+					if let signed = app as? Signed {
+						_update(signed, update)
+					} else {
 						_startUpdateDownload(update)
-					} label: {
-						FRExpirationPillView(
-							title: .localized("Update"),
-							revoked: false,
-							expiration: nil
-						)
 					}
+				} label: {
+					FRExpirationPillView(title: .localized("Update"), revoked: false, expiration: nil)
 				}
 			} else if app.isSigned {
 				Button {
@@ -287,5 +271,14 @@ extension LibraryCellView {
 			id: "FeatherManualDownload_Update_\(update.localUUID)",
 			sourceProvenance: update.sourceProvenance
 		)
+	}
+
+	private func _update(_ signed: Signed, _ update: AppUpdate) {
+		if _automaticallyInstall {
+			SignedUpdateFlow.shared.start(signed, update: update, automaticallyInstall: true)
+		} else {
+			_signedUpdateConfirmation = update
+			_isSignedUpdateConfirmationPresented = true
+		}
 	}
 }

@@ -9,7 +9,7 @@ enum BundleSigningPlan {
         var custom: [String: Any] = [:]
         if let file = options.appEntitlementsFile {
             guard let values = try PropertyListSerialization.propertyList(from: Data(contentsOf: file), format: nil) as? [String: Any] else {
-                throw EntitlementPolicy.Failure(message: "The custom entitlement file must contain a plist dictionary.")
+                throw EntitlementPolicy.Failure(message: .localized("The custom entitlement file must contain a Plist dictionary."))
             }
             custom = values
         }
@@ -41,7 +41,7 @@ enum BundleSigningPlan {
             guard let data = ReadProvisioningProfile(url.path),
                   let profile = try PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any],
                   let expiry = profile["ExpirationDate"] as? Date, expiry > Date() else {
-                throw EntitlementPolicy.Failure(message: "Invalid or expired provisioning profile: \(url.lastPathComponent)")
+                throw EntitlementPolicy.Failure(message: .localized("The provisioning profile %@ is invalid or expired.", arguments: url.lastPathComponent))
             }
             return (url, profile)
         }
@@ -51,7 +51,7 @@ enum BundleSigningPlan {
         var custom: [String: Any] = [:]
         if let file = options.appEntitlementsFile {
             guard let values = try PropertyListSerialization.propertyList(from: Data(contentsOf: file), format: nil) as? [String: Any] else {
-                throw EntitlementPolicy.Failure(message: "The custom entitlement file must contain a plist dictionary.")
+                throw EntitlementPolicy.Failure(message: .localized("The custom entitlement file must contain a Plist dictionary."))
             }
             custom = values
         }
@@ -73,7 +73,7 @@ enum BundleSigningPlan {
                 return score(lhs.1) < score(rhs.1)
             }
             guard let selected else {
-                throw EntitlementPolicy.Failure(message: "No profile from the signing team permits \(bundleID). Add a matching extension profile.")
+                throw EntitlementPolicy.Failure(message: .localized("No profile from the signing team allows %@. Add a matching extension profile.", arguments: bundleID))
             }
             var original: [String: Any] = [:]
             if options.preserveBundleEntitlements != false,

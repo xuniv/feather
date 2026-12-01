@@ -41,7 +41,7 @@ final class SigningHandler: NSObject {
 	}
 	
 	func copy() async throws {
-		guard let appUrl = Storage.shared.getAppDirectory(for: _app) else {
+		guard let appUrl = await MainActor.run(body: { Storage.shared.getAppDirectory(for: _app) }) else {
 			throw SigningFileHandlerError.appNotFound
 		}
 
@@ -133,6 +133,7 @@ final class SigningHandler: NSObject {
 		}
 		
 		warnings = handler.warnings
+		try Task.checkCancellation()
 		try await self.move()
 		do {
 			try SavedSigningOptions.write(
@@ -143,9 +144,15 @@ final class SigningHandler: NSObject {
 		} catch {
 			warnings.append(.localized("Could not save the signing settings for future updates."))
 		}
-		try await self.addToDatabase()
-		
+		do {
+			try await self.addToDatabase()
+		} catch {
+			try? _fileManager.removeItem(at: _fileManager.signed(_uuid))
+			throw error
+		}
 	}
+
+	var signedUUID: String { _uuid }
 	
 	func move() async throws {
 		guard let movedAppPath = _movedAppPath else {
@@ -498,11 +505,11 @@ enum SigningFileHandlerError: Error, LocalizedError {
 	
 	var errorDescription: String? {
 		switch self {
-		case .appNotFound: "Unable to locate bundle path."
-		case .infoPlistNotFound: "Unable to locate info.plist path."
-		case .missingCertifcate: "No certificate was specified."
-		case .disinjectFailed: "Removing mach-O load paths failed."
-		case .signFailed: "Signing failed."
+		case .appNotFound: .localized("Could not find the app bundle.")
+		case .infoPlistNotFound: .localized("Could not open the app’s Info.plist.")
+		case .missingCertifcate: .localized("The signing certificate or provisioning profile is missing.")
+		case .disinjectFailed: .localized("Could not remove the Mach-O load paths.")
+		case .signFailed: .localized("Signing failed.")
 		}
 	}
 }

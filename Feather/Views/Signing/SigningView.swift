@@ -14,6 +14,7 @@ struct SigningRequest: Identifiable {
 	let app: AppInfoPresentable
 	var previousVersion: Signed?
 	var sourceProvenance: SourceAppProvenance?
+	var reviewMessage: String?
 }
 
 // MARK: - View
@@ -48,31 +49,20 @@ struct SigningView: View {
 	private let _previousVersion: Signed?
 	private let _initialOptions: Options
 	private let _initialIcon: UIImage?
-	private let _needsOptionsReview: Bool
+	private let _reviewMessage: String?
+	private let _onSigned: (Signed) -> Void
 
-	init(request: SigningRequest) {
+	init(request: SigningRequest, onSigned: @escaping (Signed) -> Void) {
 		self.app = request.app
 		self._previousVersion = request.previousVersion
 		self._sourceProvenance = request.sourceProvenance
-		let saved = request.previousVersion.flatMap { Storage.shared.getUuidDirectory(for: $0) }
-			.flatMap { try? SavedSigningOptions.load(from: $0) }
-		var options = saved?.options ?? OptionsManager.shared.options
-		if let previous = request.previousVersion {
-			if saved == nil {
-				options.appName = previous.name
-				options.appIdentifier = previous.identifier
-				options.appVersion = nil
-				if previous.certificate != nil { options.signingOption = .default }
-			} else if previous.identifier != request.app.identifier {
-				options.appIdentifier = previous.identifier
-			}
-			// A duplicate's existing identifier is reused for its update.
-			options.duplicateApp = false
-		}
-		let icon = saved?.iconPNG.flatMap { UIImage(data: $0) }
+		_onSigned = onSigned
+		let configuration = request.previousVersion.map { UpdateSigningConfiguration(previous: $0) }
+		let options = configuration?.options ?? OptionsManager.shared.options
+		let icon = configuration?.icon
 		_initialOptions = options
 		_initialIcon = icon
-		_needsOptionsReview = request.previousVersion != nil && saved == nil
+		_reviewMessage = request.reviewMessage ?? configuration?.missingRecipeMessage
 		__temporaryOptions = State(initialValue: options)
 		_appIcon = State(initialValue: icon)
 		let storedCert = UserDefaults.standard.integer(forKey: "feather.selectedCert")
@@ -83,8 +73,8 @@ struct SigningView: View {
 	var body: some View {
 		NBNavigationView("", displayMode: .inline) {
 			Form {
-				if _needsOptionsReview {
-					Text(.localized("Review the signing options and select any tweaks again. This signed copy has no saved settings."))
+				if let _reviewMessage {
+					Text(_reviewMessage)
 						.font(.footnote)
 						.foregroundStyle(.secondary)
 				}
@@ -339,45 +329,31 @@ extension SigningView {
 		generator.impactOccurred()
 		_isSigning = true
 
-		FR.signPackageFile(
-			app,
-			using: _temporaryOptions,
-			icon: appIcon,
-			certificate: _selectedCert(),
-			sourceProvenance: _sourceProvenance
-		) { error, warnings in
-			if let error {
-				let ok = UIAlertAction(title: .localized("Dismiss"), style: .cancel) { _ in
-					dismiss()
-				}
-
-				UIAlertController.showAlert(
-					title: "Error",
-					message: error.localizedDescription,
-					actions: [ok]
+		Task {
+			do {
+				let outcome = try await FR.signPackageFile(
+					app,
+					using: _temporaryOptions,
+					icon: appIcon,
+					certificate: _selectedCert(),
+					sourceProvenance: _sourceProvenance
 				)
-			} else {
 				let finish = {
-					if
-						_temporaryOptions.post_deleteAppAfterSigned,
-						!app.isSigned
-					{
+					if _temporaryOptions.post_deleteAppAfterSigned, !app.isSigned {
 						Storage.shared.deleteApp(for: app)
 					}
-
-					if _temporaryOptions.post_installAppAfterSigned {
-						DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
-							NotificationCenter.default.post(name: Notification.Name("Feather.installApp"), object: nil)
-						}
-					}
+					if _temporaryOptions.post_installAppAfterSigned { _onSigned(outcome.app) }
 					dismiss()
 				}
-				if warnings.isEmpty { finish() }
+				if outcome.warnings.isEmpty { finish() }
 				else {
-					let message = String.localized("Signing completed with compatibility notices. Review the listed capabilities before installing; matching provisioning profiles may be required.") + "\n\n" + warnings.prefix(12).joined(separator: "\n")
+					let message = String.localized("Signing completed with compatibility notices. Review the listed capabilities before installing. Some may require a matching provisioning profile.") + "\n\n" + outcome.warnings.prefix(12).joined(separator: "\n")
 					let action = UIAlertAction(title: .localized("Done"), style: .default) { _ in finish() }
 					UIAlertController.showAlert(title: .localized("Signing Compatibility"), message: message, actions: [action])
 				}
+			} catch {
+				let ok = UIAlertAction(title: .localized("Dismiss"), style: .cancel) { _ in dismiss() }
+				UIAlertController.showAlert(title: .localized("Error"), message: error.localizedDescription, actions: [ok])
 			}
 		}
 	}

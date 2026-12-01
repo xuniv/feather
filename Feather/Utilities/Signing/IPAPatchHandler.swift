@@ -7,7 +7,7 @@ enum IPAPatchHandler {
         let mode = options.ipaPatchMode ?? .off
         guard mode != .off else { return }
         guard let runtime = options.ipaPatchRuntime, runtime.pathExtension == "dylib" else {
-            throw EntitlementPolicy.Failure(message: "Select an IPApatch-compatible runtime dylib before enabling IPApatch.")
+            throw EntitlementPolicy.Failure(message: .localized("Select an IPApatch-compatible runtime dylib before enabling IPApatch."))
         }
         let manager = FileManager.default
         let frameworkDirectory = app.appendingPathComponent("Frameworks")
@@ -28,7 +28,7 @@ enum IPAPatchHandler {
             let path = "@executable_path/" + String(repeating: "../", count: depth) + "Frameworks/FeatherIPAPatch.dylib"
             if !Zsign.listDylibs(appExecutable: executable.path).contains(path),
                !Zsign.injectDyLib(appExecutable: executable.path, with: path, weak: true) {
-                throw EntitlementPolicy.Failure(message: "IPApatch injection failed for \(bundle.lastPathComponent).")
+                throw EntitlementPolicy.Failure(message: .localized("IPApatch could not inject the runtime into %@.", arguments: bundle.lastPathComponent))
             }
         }
     }

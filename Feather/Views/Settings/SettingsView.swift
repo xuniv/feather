@@ -14,6 +14,7 @@ import IDeviceSwift
 // MARK: - View
 struct SettingsView: View {
 	@AppStorage("feather.selectedCert") private var _storedSelectedCert: Int = 0
+	@AppStorage(SignedUpdateFlow.automaticallyInstallKey) private var _automaticallyInstallUpdates = true
 	@State private var _currentIcon: String? = UIApplication.shared.alternateIconName
 	
 	// MARK: Fetch
@@ -85,6 +86,12 @@ struct SettingsView: View {
 					}
 				} footer: {
 					Text(.localized("Configure the apps way of installing, its zip compression levels, and custom modifications to apps."))
+				}
+
+				NBSection(.localized("Updates")) {
+					Toggle(.localized("Automatically Re-sign and Install Updates"), isOn: $_automaticallyInstallUpdates)
+				} footer: {
+					Text(.localized("When you tap Update on a signed app, Feather uses its saved signing settings and starts installation. You can also open the signing editor with Sign Update Version."))
 				}
                 
 				_directories()

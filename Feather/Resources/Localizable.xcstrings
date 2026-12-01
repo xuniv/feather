@@ -20,6 +20,12 @@
             "state" : "translated",
             "value" : "file2.me에서 파일을 검사 중입니다. 같은 링크를 다시 확인하려면 재시도를 누르세요."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "file2.me is still scanning this file. Retry to check the same link again."
+          }
         }
       }
     },
@@ -53,6 +59,12 @@
             "state" : "translated",
             "value" : "이 앱의 서명 설정이 저장되어 있지 않습니다. 서명 옵션을 확인하고 트윅을 다시 선택하세요."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Review the signing options and select any tweaks again. This signed copy has no saved settings."
+          }
         }
       }
     },
@@ -63,6 +75,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "계속하려면 다음 서명 파일을 복원하거나 옵션에서 제거하세요.\n%@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore or remove the signing files listed here before continuing.\n%@"
           }
         }
       }
@@ -75,6 +93,12 @@
             "state" : "translated",
             "value" : "다음 업데이트에 사용할 서명 설정을 저장하지 못했습니다."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not save the signing settings for future updates."
+          }
         }
       }
     },
@@ -85,6 +109,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "IPA에 유효한 앱 번들이 없습니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The IPA does not contain a valid app bundle."
           }
         }
       }
@@ -97,6 +127,12 @@
             "state" : "translated",
             "value" : "IPA 업로드"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IPA upload"
+          }
         }
       }
     },
@@ -107,6 +143,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "IPA 다운로드 확인"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IPA download check"
           }
         }
       }
@@ -119,6 +161,12 @@
             "state" : "translated",
             "value" : "설치 매니페스트 업로드"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Install manifest upload"
+          }
         }
       }
     },
@@ -129,6 +177,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "설치 매니페스트 다운로드 확인"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Install manifest download check"
           }
         }
       }
@@ -141,6 +195,12 @@
             "state" : "translated",
             "value" : "%@ 이후에 다시 시도하세요."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try again after %@."
+          }
         }
       }
     },
@@ -151,6 +211,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "설치용 업로드"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Upload for Install"
           }
         }
       }
@@ -163,6 +229,12 @@
             "state" : "translated",
             "value" : "공유용 업로드"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Upload for Share"
+          }
         }
       }
     },
@@ -173,6 +245,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "공유"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share"
           }
         }
       }
@@ -185,6 +263,12 @@
             "state" : "translated",
             "value" : "IPA 용량"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IPA Size"
+          }
         }
       }
     },
@@ -195,6 +279,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "IPA 준비 중…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preparing IPA…"
           }
         }
       }
@@ -207,6 +297,12 @@
             "state" : "translated",
             "value" : "호스팅 서비스"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hosting Provider"
+          }
         }
       }
     },
@@ -218,6 +314,12 @@
             "state" : "translated",
             "value" : "업로드 서비스"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Upload Providers"
+          }
         }
       }
     },
@@ -228,6 +330,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "업로드 주소"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Upload Destination"
           }
         }
       }
@@ -262,6 +370,12 @@
             "state" : "translated",
             "value" : "보존 기간"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retention"
+          }
         }
       }
     },
@@ -272,6 +386,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "1시간"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 hour"
           }
         }
       }
@@ -284,6 +404,12 @@
             "state" : "translated",
             "value" : "12시간"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "12 hours"
+          }
         }
       }
     },
@@ -294,6 +420,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "24시간"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "24 hours"
           }
         }
       }
@@ -306,6 +438,12 @@
             "state" : "translated",
             "value" : "72시간"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "72 hours"
+          }
         }
       }
     },
@@ -316,6 +454,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "7일"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "7 days"
           }
         }
       }
@@ -328,6 +472,12 @@
             "state" : "translated",
             "value" : "30일"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30 days"
+          }
         }
       }
     },
@@ -338,6 +488,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "서비스 기본값"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Provider Default"
           }
         }
       }
@@ -350,6 +506,12 @@
             "state" : "translated",
             "value" : "링크 ID"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link ID"
+          }
         }
       }
     },
@@ -360,6 +522,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "더 긴 무작위 ID"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Longer Random ID"
           }
         }
       }
@@ -372,6 +540,12 @@
             "state" : "translated",
             "value" : "서비스는 파일 크기에 따라 기본 보존 기간을 정합니다. 0x0.st는 일부 네트워크의 업로드를 거부할 수 있습니다."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The provider sets the default expiry based on file size. 0x0.st can reject uploads from some networks."
+          }
         }
       }
     },
@@ -382,6 +556,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "업로드 취소"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel Upload"
           }
         }
       }
@@ -394,6 +574,12 @@
             "state" : "translated",
             "value" : "업로드 옵션 변경"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change Upload Options"
+          }
         }
       }
     },
@@ -404,6 +590,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "설치 링크 복사"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy Install Link"
           }
         }
       }
@@ -416,6 +608,12 @@
             "state" : "translated",
             "value" : "IPA 링크 복사"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy IPA Link"
+          }
         }
       }
     },
@@ -426,6 +624,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "설치 링크 열기"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Install Link"
           }
         }
       }
@@ -438,6 +642,12 @@
             "state" : "translated",
             "value" : "복사됨"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copied"
+          }
         }
       }
     },
@@ -448,6 +658,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "IPA 업로드 중…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uploading IPA…"
           }
         }
       }
@@ -460,6 +676,12 @@
             "state" : "translated",
             "value" : "IPA 링크 확인 중…"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Checking IPA Link…"
+          }
         }
       }
     },
@@ -470,6 +692,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "설치 매니페스트 업로드 중…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uploading Install Manifest…"
           }
         }
       }
@@ -482,6 +710,12 @@
             "state" : "translated",
             "value" : "설치 링크 확인 중…"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Checking Install Link…"
+          }
         }
       }
     },
@@ -492,6 +726,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "링크가 있는 사람은 누구든 파일을 다운로드할 수 있습니다. 서명된 IPA에는 등록된 기기 정보가 담긴 프로비저닝 프로파일이 포함될 수 있습니다. 설치 링크는 두 파일이 모두 남아 있는 동안 작동합니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anyone with the links can download the hosted files. The signed IPA can contain a provisioning profile listing registered devices. The install link works while both files are available."
           }
         }
       }
@@ -504,6 +744,12 @@
             "state" : "translated",
             "value" : "서비스가 파일을 제거할 때까지 링크가 있는 사람은 누구든 이 IPA를 다운로드할 수 있습니다."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anyone with the link can download this IPA until the provider removes it."
+          }
         }
       }
     },
@@ -514,6 +760,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "업로드한 두 파일이 모두 남아 있는 동안 설치 링크를 사용할 수 있습니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The install link works while both hosted files are available."
           }
         }
       }
@@ -526,6 +778,12 @@
             "state" : "translated",
             "value" : "iOS에서 설치 링크를 열 수 없습니다. 링크를 복사해서 공유하거나 다른 기기에서 여세요."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS could not open this install link. Copy it to share or open on another device."
+          }
         }
       }
     },
@@ -536,6 +794,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "서비스 목록"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Provider Lists"
           }
         }
       }
@@ -548,6 +812,12 @@
             "state" : "translated",
             "value" : "서비스 목록 URL"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Provider List URL"
+          }
         }
       }
     },
@@ -558,6 +828,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "서비스 목록 URL 추가"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add Provider List URL"
           }
         }
       }
@@ -570,6 +846,12 @@
             "state" : "translated",
             "value" : "기본 목록 추가"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add Default List"
+          }
         }
       }
     },
@@ -580,6 +862,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "URL을 탭하면 바꿀 수 있습니다. 이 목록의 규칙에 따라 IPA 업로드 대상이 정해지므로 신뢰하는 목록만 추가하세요. Feather가 활성 상태일 때 7일마다 목록을 확인합니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap a URL to replace it. Add lists you trust: their rules determine where your IPA is uploaded. Feather checks each list every 7 days when the app is active."
           }
         }
       }
@@ -592,6 +880,12 @@
             "state" : "translated",
             "value" : "지금 새로고침"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refresh Now"
+          }
         }
       }
     },
@@ -602,6 +896,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "서비스 목록 확인 중…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refreshing Providers…"
           }
         }
       }
@@ -614,6 +914,12 @@
             "state" : "translated",
             "value" : "%@ 확인"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Checked %@"
+          }
         }
       }
     },
@@ -624,6 +930,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "새로고침에 실패해 마지막으로 확인한 목록을 사용합니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refresh failed. Using the last available list."
           }
         }
       }
@@ -636,6 +948,12 @@
             "state" : "translated",
             "value" : "올바른 HTTPS 서비스 목록 URL을 입력하세요."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter a valid HTTPS provider list URL."
+          }
         }
       }
     },
@@ -646,6 +964,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이미 추가한 서비스 목록 URL입니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This provider list URL has already been added."
           }
         }
       }
@@ -658,6 +982,12 @@
             "state" : "translated",
             "value" : "서비스 목록을 읽을 수 없거나 목록 형식이 올바르지 않습니다."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The provider list could not be loaded or has an invalid format."
+          }
         }
       }
     },
@@ -668,6 +998,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "선택한 업로드 옵션을 사용할 수 없습니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The selected upload options are unavailable."
           }
         }
       }
@@ -680,6 +1016,12 @@
             "state" : "translated",
             "value" : "앱 번들을 찾을 수 없습니다."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app bundle could not be found."
+          }
         }
       }
     },
@@ -690,6 +1032,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "IPA 또는 매니페스트가 없거나 비어 있습니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The IPA or manifest is missing or empty."
           }
         }
       }
@@ -702,6 +1050,12 @@
             "state" : "translated",
             "value" : "파일이 서비스의 업로드 용량 제한을 초과했습니다."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This file exceeds the provider’s upload limit."
+          }
         }
       }
     },
@@ -712,6 +1066,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "앱 번들에 번들 외부 파일을 가리키는 링크가 있습니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app bundle has a link to a file outside the bundle."
           }
         }
       }
@@ -724,6 +1084,12 @@
             "state" : "translated",
             "value" : "서비스가 직접 다운로드할 수 있는 HTTPS 파일 링크를 반환하지 않았습니다."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The provider did not return a direct HTTPS file link."
+          }
         }
       }
     },
@@ -734,6 +1100,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "링크에서 업로드한 IPA를 내려받을 수 없습니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The hosted link did not serve the uploaded IPA."
           }
         }
       }
@@ -746,6 +1118,12 @@
             "state" : "translated",
             "value" : "링크에서 업로드한 설치 매니페스트를 내려받을 수 없습니다."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The hosted link did not serve the uploaded installation manifest."
+          }
         }
       }
     },
@@ -756,6 +1134,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "서버가 HTTP %d를 반환했습니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The server returned HTTP %d."
           }
         }
       }
@@ -768,6 +1152,12 @@
             "state" : "translated",
             "value" : "iOS에서 설치 링크를 열 수 없습니다. 설치 버튼으로 다시 시도하거나 설치 설정에서 Safari 웹뷰 건너뛰기를 끄세요."
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS could not open the installation link. Tap Install to retry, or turn off Bypass Safari Web View in Installation settings."
+          }
         }
       }
     },
@@ -778,6 +1168,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "iOS 설치 확인 창을 바로 엽니다. Safari 설치 페이지를 사용하려면 이 옵션을 끄세요."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open the iOS installation confirmation directly. Turn this off to use the Safari installation page."
           }
         }
       }
@@ -790,90 +1186,96 @@
             "state" : "translated",
             "value" : "Safari 웹뷰 건너뛰기"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bypass Safari Web View"
+          }
         }
       }
     },
     "Install the original IPA, including DRM-protected apps, without resigning or modifying it. A valid original signature and any required App Store license are needed. This does not decrypt apps or acquire licenses." : {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Install the original IPA, including DRM-protected apps, without resigning or modifying it. A valid original signature and any required App Store license are needed. This does not decrypt apps or acquire licenses."
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Install the original IPA, including DRM-protected apps, without resigning or modifying it. A valid original signature and any required App Store license are needed. This does not decrypt apps or acquire licenses."
           }
         },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "DRM으로 보호된 앱을 포함한 원본 IPA를 재서명하거나 수정하지 않고 설치합니다. 유효한 원본 서명과 필요한 App Store 라이선스가 있어야 합니다. 앱을 복호화하거나 라이선스를 발급하지 않습니다."
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DRM으로 보호된 앱을 포함한 원본 IPA를 재서명하거나 수정하지 않고 설치합니다. 유효한 원본 서명과 필요한 App Store 라이선스가 있어야 합니다. 앱을 복호화하거나 라이선스를 발급하지 않습니다."
           }
         }
       }
     },
     "Import an IPA from ipatool or another tool. Original files are stored separately for up to 24 hours or until Feather restarts, with an 8 GiB total limit." : {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Import an IPA from ipatool or another tool. Original files are stored separately for up to 24 hours or until Feather restarts, with an 8 GiB total limit."
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import an IPA from ipatool or another tool. Original files are stored separately for up to 24 hours or until Feather restarts, with an 8 GiB total limit."
           }
         },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ipatool 등의 도구로 받은 IPA를 가져옵니다. 원본 파일은 별도로 보관되며 24시간이 지나거나 Feather를 다시 시작하면 삭제됩니다. 전체 보관 용량은 8 GiB입니다."
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ipatool 등의 도구로 받은 IPA를 가져옵니다. 원본 파일은 별도로 보관되며 24시간이 지나거나 Feather를 다시 시작하면 삭제됩니다. 전체 보관 용량은 8 GiB입니다."
           }
         }
       }
     },
     "Importing IPA…" : {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Importing IPA…"
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importing IPA…"
           }
         },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "IPA 가져오는 중…"
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IPA 가져오는 중…"
           }
         }
       }
     },
     "Choose IPA File" : {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose IPA File"
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose IPA File"
           }
         },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "IPA 파일 선택"
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IPA 파일 선택"
           }
         }
       }
     },
     "Original IPA" : {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Original IPA"
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Original IPA"
           }
         },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "원본 IPA"
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "원본 IPA"
           }
         }
       }
@@ -3607,6 +4009,12 @@
             "state" : "translated",
             "value" : "Sprawdź aktualizacje"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "업데이트 확인"
+          }
         }
       }
     },
@@ -5040,6 +5448,12 @@
             "state" : "translated",
             "value" : "Wyłącz Liquid Glass"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liquid Glass 끄기"
+          }
         }
       }
     },
@@ -5216,6 +5630,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Do you want to download and install this file?"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 파일을 다운로드하고 설치할까요?"
           }
         }
       }
@@ -5531,6 +5951,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pobierz aktualizację"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "업데이트 다운로드"
           }
         }
       }
@@ -8638,13 +9064,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This installation method is intended for advanced users only!\n\nIt requires a VPN and a pairing file from a PC.\n\nIts recommended you go back to the server installation method."
+            "value" : "iDevice uses a loopback VPN and a pairing file generated for this device. Import the pairing file and connect LocalDevVPN before installing."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이 설치 방법은 숙련된 사용자만을 대상으로 합니다!\n\n이 방법을 사용하려면 VPN과 PC에서 가져온 페어링 파일이 필요합니다.\n\n서버 설치 방법으로 되돌아가는 것이 좋습니다."
+            "value" : "iDevice는 루프백 VPN과 이 기기에서 생성한 페어링 파일을 사용합니다. 설치하기 전에 페어링 파일을 가져오고 LocalDevVPN에 연결하세요."
           }
         },
         "pl" : {
@@ -9695,6 +10121,12 @@
             "state" : "translated",
             "value" : "Zainstaluj bieżącą wersję"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "현재 버전 설치"
+          }
         }
       }
     },
@@ -10392,6 +10824,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Merge Entitlements"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "권한 병합"
           }
         }
       }
@@ -18270,6 +18708,12 @@
             "state" : "translated",
             "value" : "This option merges entitlements with the embedded entitlements from the app you're signing."
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서명할 앱에 내장된 권한과 새 권한을 병합합니다."
+          }
         }
       }
     },
@@ -18690,6 +19134,12 @@
             "state" : "translated",
             "value" : "Aktualizuj"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "업데이트"
+          }
         }
       }
     },
@@ -18706,6 +19156,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dostępna aktualizacja"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "업데이트 있음"
           }
         }
       }
@@ -19501,6 +19957,3049 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "配对文件不可用并且与设备不匹配，请导入可用的的配置文件。"
+          }
+        }
+      }
+    },
+    "Ad-hoc" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "애드혹"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ad-hoc"
+          }
+        }
+      }
+    },
+    "Add Extension Provisioning Profiles" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "확장 프로그램용 프로비저닝 프로파일 추가"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add Extension Provisioning Profiles"
+          }
+        }
+      }
+    },
+    "Add a source to check for sideloaded app updates." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "사이드로드 앱의 업데이트를 확인하려면 소스를 추가하세요."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a source to check for sideloaded app updates."
+          }
+        }
+      }
+    },
+    "After gaining beta access, you're able to use exclusive features that may not be present on releases!" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "베타에 참여하면 정식 릴리스에 없는 기능을 먼저 사용할 수 있습니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After gaining beta access, you're able to use exclusive features that may not be present on releases!"
+          }
+        }
+      }
+    },
+    "Another device request is still running. Wait a moment and try again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다른 기기 요청을 처리 중입니다. 잠시 후 다시 시도하세요."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Another device request is still running. Wait a moment and try again."
+          }
+        }
+      }
+    },
+    "App Store" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Store"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Store"
+          }
+        }
+      }
+    },
+    "App Store Apps" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Store 앱"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Store Apps"
+          }
+        }
+      }
+    },
+    "Automatically Re-sign and Install Updates" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "업데이트 시 재서명 및 설치 자동 진행"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatically Re-sign and Install Updates"
+          }
+        }
+      }
+    },
+    "Available Version" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "업데이트 버전"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Available Version"
+          }
+        }
+      }
+    },
+    "Build" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "빌드"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Build"
+          }
+        }
+      }
+    },
+    "Bundle ID" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "번들 ID"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bundle ID"
+          }
+        }
+      }
+    },
+    "Check Local CA Trust" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로컬 CA 신뢰 확인"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check Local CA Trust"
+          }
+        }
+      }
+    },
+    "Checking Device Connection…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기기 연결 확인 중…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Checking Device Connection…"
+          }
+        }
+      }
+    },
+    "Checking for Updates…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "업데이트 확인 중…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Checking for Updates…"
+          }
+        }
+      }
+    },
+    "Choose from Tweak Folder" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "트윅 폴더에서 선택"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose from Tweak Folder"
+          }
+        }
+      }
+    },
+    "Clear Runtime" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "런타임 선택 해제"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear Runtime"
+          }
+        }
+      }
+    },
+    "Compatibility & Patches" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "호환성 및 패치"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compatibility & Patches"
+          }
+        }
+      }
+    },
+    "Component Cleanup" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앱 구성요소 정리"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Component Cleanup"
+          }
+        }
+      }
+    },
+    "Connect to LocalDevVPN" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocalDevVPN 연결"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connect to LocalDevVPN"
+          }
+        }
+      }
+    },
+    "Copy Download URL" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다운로드 URL 복사"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy Download URL"
+          }
+        }
+      }
+    },
+    "Device Connection" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기기 연결"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Device Connection"
+          }
+        }
+      }
+    },
+    "Distribution" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "배포 유형"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Distribution"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "완료"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
+          }
+        }
+      }
+    },
+    "Download LocalDevVPN" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocalDevVPN 다운로드"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download LocalDevVPN"
+          }
+        }
+      }
+    },
+    "Downloading" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다운로드 중"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloading"
+          }
+        }
+      }
+    },
+    "Downloading Update…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "업데이트 다운로드 중…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloading Update…"
+          }
+        }
+      }
+    },
+    "Duplicate App Mode" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앱 복제 모드"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duplicate App Mode"
+          }
+        }
+      }
+    },
+    "Enable JIT (get-task-allow)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "JIT 활성화(get-task-allow)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enable JIT (get-task-allow)"
+          }
+        }
+      }
+    },
+    "Exclusive Features" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "전용 기능"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exclusive Features"
+          }
+        }
+      }
+    },
+    "Feather could not access the device’s AFC file service. Check Wi-Fi and LocalDevVPN and try again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feather가 기기의 AFC 파일 서비스에 연결하지 못했습니다. Wi-Fi와 LocalDevVPN 연결을 확인한 뒤 다시 시도하세요."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feather could not access the device’s AFC file service. Check Wi-Fi and LocalDevVPN and try again."
+          }
+        }
+      }
+    },
+    "Feather could not confirm that this is a newer version. Review the update before signing." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feather가 더 최신 버전인지 확인하지 못했습니다. 서명하기 전에 업데이트 버전을 확인하세요."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feather could not confirm that this is a newer version. Review the update before signing."
+          }
+        }
+      }
+    },
+    "Feather could not reach the device through LocalDevVPN. Check the VPN connection and try again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feather가 LocalDevVPN을 통해 기기에 연결하지 못했습니다. VPN 연결을 확인한 뒤 다시 시도하세요."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feather could not reach the device through LocalDevVPN. Check the VPN connection and try again."
+          }
+        }
+      }
+    },
+    "Feather could not reach the device. Check LocalDevVPN and Wi-Fi and try again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기기에 연결할 수 없습니다. LocalDevVPN과 Wi-Fi를 확인한 뒤 다시 시도하세요."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feather could not reach the device. Check LocalDevVPN and Wi-Fi and try again."
+          }
+        }
+      }
+    },
+    "Feather could not read the list of installed apps from this device." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 기기에 설치된 앱 목록을 읽을 수 없습니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feather could not read the list of installed apps from this device."
+          }
+        }
+      }
+    },
+    "Feather could not read your update sources. Try again later." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "업데이트 소스를 불러올 수 없습니다. 잠시 후 다시 시도하세요."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feather could not read your update sources. Try again later."
+          }
+        }
+      }
+    },
+    "Feather reached the VPN, but could not start a paired device session. Check that the pairing file is for this device." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VPN에 연결했지만 페어링 세션을 시작할 수 없습니다. 이 기기의 페어링 파일인지 확인하세요."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feather reached the VPN, but could not start a paired device session. Check that the pairing file is for this device."
+          }
+        }
+      }
+    },
+    "Feather uses iDevice to read the apps installed on this device." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feather는 iDevice를 통해 이 기기에 설치된 앱을 조회합니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feather uses iDevice to read the apps installed on this device."
+          }
+        }
+      }
+    },
+    "Filter" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "필터"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filter"
+          }
+        }
+      }
+    },
+    "Hide App Icon" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앱 아이콘 숨기기"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hide App Icon"
+          }
+        }
+      }
+    },
+    "IPApatch" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IPApatch"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IPApatch"
+          }
+        }
+      }
+    },
+    "Identity & Documents" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앱 식별 정보 및 문서"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Identity & Documents"
+          }
+        }
+      }
+    },
+    "Ignore Encryption Check" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "암호화 검사 건너뛰기"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ignore Encryption Check"
+          }
+        }
+      }
+    },
+    "Ignoring encryption does not decrypt binaries. JIT requires get-task-allow in every selected profile and a separate JIT activation method. Hiding the icon depends on iOS support." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "암호화 검사를 건너뛰어도 앱은 복호화되지 않습니다. JIT를 사용하려면 선택한 모든 프로파일에 get-task-allow가 있어야 하며, 별도로 JIT를 활성화해야 합니다. 앱 아이콘 숨기기는 iOS 지원 여부에 따라 동작합니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ignoring encryption does not decrypt binaries. JIT requires get-task-allow in every selected profile and a separate JIT activation method. Hiding the icon depends on iOS support."
+          }
+        }
+      }
+    },
+    "Import this device’s pairing file in Settings → Installation." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feather 설정 → 설치에서 이 기기의 페어링 파일을 가져오세요."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import this device’s pairing file in Settings → Installation."
+          }
+        }
+      }
+    },
+    "Injection" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "트윅 주입"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Injection"
+          }
+        }
+      }
+    },
+    "Install LocalDevVPN or connect a compatible loopback VPN and try again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LocalDevVPN을 설치하거나 호환되는 루프백 VPN에 연결한 뒤 다시 시도하세요."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Install LocalDevVPN or connect a compatible loopback VPN and try again."
+          }
+        }
+      }
+    },
+    "Install Original IPA" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "원본 IPA 설치"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Install Original IPA"
+          }
+        }
+      }
+    },
+    "Installation Method" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설치 방식"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installation Method"
+          }
+        }
+      }
+    },
+    "Installed Version" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설치된 버전"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installed Version"
+          }
+        }
+      }
+    },
+    "Invalid Pairing File" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "유효하지 않은 페어링 파일"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invalid Pairing File"
+          }
+        }
+      }
+    },
+    "Learn more about how to setup a repository..." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저장소 설정 방법 알아보기…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Learn more about how to setup a repository..."
+          }
+        }
+      }
+    },
+    "Local CA" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로컬 CA"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Local CA"
+          }
+        }
+      }
+    },
+    "Local HTTPS Address" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로컬 HTTPS 주소"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Local HTTPS Address"
+          }
+        }
+      }
+    },
+    "Minimum OS" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최소 iOS 버전"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minimum OS"
+          }
+        }
+      }
+    },
+    "Nickname" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "별칭"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nickname"
+          }
+        }
+      }
+    },
+    "No files chosen. Add .deb or .dylib files to Documents/Tweaks in Files, then refresh." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선택한 파일이 없습니다. 파일 앱의 Documents/Tweaks 폴더에 .deb 또는 .dylib 파일을 추가한 뒤 새로고침하세요."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No files chosen. Add .deb or .dylib files to Documents/Tweaks in Files, then refresh."
+          }
+        }
+      }
+    },
+    "No matching apps." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "조건에 맞는 앱이 없습니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No matching apps."
+          }
+        }
+      }
+    },
+    "No release notes available" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "릴리스 노트가 없습니다"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No release notes available"
+          }
+        }
+      }
+    },
+    "No sources to export" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내보낼 소스가 없습니다"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No sources to export"
+          }
+        }
+      }
+    },
+    "No updates found in your sources." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "등록된 소스에 새 업데이트가 없습니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No updates found in your sources."
+          }
+        }
+      }
+    },
+    "Open Documents in Place" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "원래 위치에서 문서 열기"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Documents in Place"
+          }
+        }
+      }
+    },
+    "Open Tweak Folder" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "트윅 폴더 열기"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Tweak Folder"
+          }
+        }
+      }
+    },
+    "Open an [issue](https://github.com/claration/Feather/issues) on GitHub if you want your source to be featured." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "추천 소스에 등록하려면 GitHub에 [이슈](https://github.com/claration/Feather/issues)를 열어 주세요."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open an [issue](https://github.com/claration/Feather/issues) on GitHub if you want your source to be featured."
+          }
+        }
+      }
+    },
+    "Other Signing Teams" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다른 서명 팀"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other Signing Teams"
+          }
+        }
+      }
+    },
+    "PlugIns" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "플러그인"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PlugIns"
+          }
+        }
+      }
+    },
+    "Preparing Update…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "업데이트 준비 중…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preparing Update…"
+          }
+        }
+      }
+    },
+    "Preserve Bundle Entitlements" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "번들별 권한 유지"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preserve Bundle Entitlements"
+          }
+        }
+      }
+    },
+    "Preserves permitted entitlements separately for the app and each extension. Identity values are always normalized against the matching provisioning profile." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앱과 각 확장 프로그램에 허용된 권한을 각각 유지합니다. 식별 정보는 해당 프로비저닝 프로파일에 맞춰 조정합니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preserves permitted entitlements separately for the app and each extension. Identity values are always normalized against the matching provisioning profile."
+          }
+        }
+      }
+    },
+    "Profiles must use the same signing certificate and team. Exact bundle IDs take priority over wildcard profiles. Custom entitlements apply to the main app; each extension keeps its own permitted entitlements." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "프로파일은 동일한 서명 인증서와 팀을 사용해야 합니다. 번들 ID가 정확히 일치하는 프로파일을 와일드카드 프로파일보다 우선합니다. 사용자 지정 권한은 기본 앱에 적용되며, 각 확장 프로그램은 허용된 자체 권한을 유지합니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profiles must use the same signing certificate and team. Exact bundle IDs take priority over wildcard profiles. Custom entitlements apply to the main app; each extension keeps its own permitted entitlements."
+          }
+        }
+      }
+    },
+    "Reading Installed Apps…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설치된 앱 불러오는 중…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reading Installed Apps…"
+          }
+        }
+      }
+    },
+    "Refresh" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "새로고침"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refresh"
+          }
+        }
+      }
+    },
+    "Refresh Installed Apps" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설치된 앱 새로고침"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refresh Installed Apps"
+          }
+        }
+      }
+    },
+    "Remove" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "제거"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove"
+          }
+        }
+      }
+    },
+    "Remove All Extensions" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모든 확장 프로그램 제거"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove All Extensions"
+          }
+        }
+      }
+    },
+    "Remove App Clips" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앱 클립 제거"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove App Clips"
+          }
+        }
+      }
+    },
+    "Remove Encrypted Extensions Only" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "암호화된 확장 프로그램만 제거"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove Encrypted Extensions Only"
+          }
+        }
+      }
+    },
+    "Remove UISupportedDevices" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "UISupportedDevices 제거"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove UISupportedDevices"
+          }
+        }
+      }
+    },
+    "Remove Watch Apps" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Watch 앱 제거"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove Watch Apps"
+          }
+        }
+      }
+    },
+    "Remove the old Feather CA profile in iOS Settings, then install and trust the replacement profile." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS 설정에서 기존 Feather CA 프로파일을 제거한 뒤 새 프로파일을 설치하고 신뢰하세요."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove the old Feather CA profile in iOS Settings, then install and trust the replacement profile."
+          }
+        }
+      }
+    },
+    "Reset Local CA" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로컬 CA 재설정"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reset Local CA"
+          }
+        }
+      }
+    },
+    "Reset Local CA?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로컬 CA를 재설정할까요?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reset Local CA?"
+          }
+        }
+      }
+    },
+    "Reset and Set Up" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "재설정하고 설정"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reset and Set Up"
+          }
+        }
+      }
+    },
+    "Retry" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "재시도"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retry"
+          }
+        }
+      }
+    },
+    "Retry Device Connection" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기기 연결 다시 시도"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retry Device Connection"
+          }
+        }
+      }
+    },
+    "Same Signing Team" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "같은 서명 팀"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Same Signing Team"
+          }
+        }
+      }
+    },
+    "Select IPApatch Runtime" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IPApatch 런타임 선택"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select IPApatch Runtime"
+          }
+        }
+      }
+    },
+    "Selected files are copied into the working app during signing. Originals stay in Documents/Tweaks for reuse. IPApatch runtime selection accepts dylibs only." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서명할 때 선택한 파일을 앱에 복사합니다. 원본은 Documents/Tweaks에 보관되어 다시 사용할 수 있습니다. IPApatch 런타임은 .dylib 파일만 선택할 수 있습니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selected files are copied into the working app during signing. Originals stay in Documents/Tweaks for reuse. IPApatch runtime selection accepts dylibs only."
+          }
+        }
+      }
+    },
+    "Server uses an installation link. iDevice uses a loopback VPN and this device’s pairing file to install through AFC." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서버 방식은 설치 링크를 사용합니다. iDevice는 루프백 VPN과 이 기기의 페어링 파일로 AFC를 통해 설치합니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server uses an installation link. iDevice uses a loopback VPN and this device’s pairing file to install through AFC."
+          }
+        }
+      }
+    },
+    "Set Up Local CA" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로컬 CA 설정"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set Up Local CA"
+          }
+        }
+      }
+    },
+    "Set Up Local CA opens a profile in Safari. Install it in iOS Settings → General → VPN & Device Management, then enable full trust in General → About → Certificate Trust Settings. Keep Feather open during installation. The CA is unique to this app installation; its private key is discarded after issuing the localhost certificate. Existing trusted certificates use localhost automatically. To add feather.localhost to an older certificate, explicitly reset the CA and trust the replacement profile." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로컬 CA 설정을 누르면 Safari에서 프로파일이 열립니다. iOS 설정 → 일반 → VPN 및 기기 관리에서 설치한 뒤, 일반 → 정보 → 인증서 신뢰 설정에서 전체 신뢰를 켜세요. 앱 설치가 끝날 때까지 Feather를 열어 두세요. 각 Feather 설치본에 고유한 CA를 생성하며, localhost 인증서를 발급한 뒤 CA의 개인 키는 폐기합니다. 기존 인증서는 자동으로 localhost를 사용합니다. feather.localhost를 추가하려면 로컬 CA를 재설정하고 새 프로파일을 신뢰하세요."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set Up Local CA opens a profile in Safari. Install it in iOS Settings → General → VPN & Device Management, then enable full trust in General → About → Certificate Trust Settings. Keep Feather open during installation. The CA is unique to this app installation; its private key is discarded after issuing the localhost certificate. Existing trusted certificates use localhost automatically. To add feather.localhost to an older certificate, explicitly reset the CA and trust the replacement profile."
+          }
+        }
+      }
+    },
+    "Sideloaded" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "사이드로드"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sideloaded"
+          }
+        }
+      }
+    },
+    "Sideloaded Apps" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "사이드로드 앱"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sideloaded Apps"
+          }
+        }
+      }
+    },
+    "Sign Update Version" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "업데이트 버전 서명"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign Update Version"
+          }
+        }
+      }
+    },
+    "Signing Compatibility" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서명 호환성"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signing Compatibility"
+          }
+        }
+      }
+    },
+    "Signing Identity" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서명 식별 정보"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signing Identity"
+          }
+        }
+      }
+    },
+    "Signing Team" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서명 팀"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signing Team"
+          }
+        }
+      }
+    },
+    "Signing Update…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "업데이트 버전 서명 중…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signing Update…"
+          }
+        }
+      }
+    },
+    "Signing completed with compatibility notices. Review the listed capabilities before installing. Some may require a matching provisioning profile." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서명을 완료했습니다. 설치하기 전에 아래의 호환성 안내를 확인하세요. 일부 기능에는 해당 프로비저닝 프로파일이 필요할 수 있습니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signing completed with compatibility notices. Review the listed capabilities before installing. Some may require a matching provisioning profile."
+          }
+        }
+      }
+    },
+    "Some saved signing files are missing. Restore or remove those files before signing the update." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저장된 서명 파일 중 일부가 없습니다. 업데이트를 서명하기 전에 해당 파일을 복원하거나 목록에서 제거하세요."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Some saved signing files are missing. Restore or remove those files before signing the update."
+          }
+        }
+      }
+    },
+    "Status" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "상태"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status"
+          }
+        }
+      }
+    },
+    "Substrate Runtime" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Substrate 런타임"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Substrate Runtime"
+          }
+        }
+      }
+    },
+    "Success" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "완료"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Success"
+          }
+        }
+      }
+    },
+    "Switch to %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 방식으로 전환"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Switch to %@"
+          }
+        }
+      }
+    },
+    "Switched to Server Installation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서버 설치 방식으로 돌아갔습니다"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Switched to Server Installation"
+          }
+        }
+      }
+    },
+    "The IPA’s bundle ID, version, or build differs from the source entry." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IPA의 번들 ID, 버전 또는 빌드가 소스 정보와 일치하지 않습니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The IPA’s bundle ID, version, or build differs from the source entry."
+          }
+        }
+      }
+    },
+    "The device connection is unavailable. Connect to Wi-Fi and try again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기기에 연결할 수 없습니다. Wi-Fi에 연결한 뒤 다시 시도하세요."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The device connection is unavailable. Connect to Wi-Fi and try again."
+          }
+        }
+      }
+    },
+    "The device took too long to respond. Check Wi-Fi and LocalDevVPN and try again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기기 응답 시간이 초과되었습니다. Wi-Fi와 LocalDevVPN 연결을 확인한 뒤 다시 시도하세요."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The device took too long to respond. Check Wi-Fi and LocalDevVPN and try again."
+          }
+        }
+      }
+    },
+    "The downloaded update could not be opened." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다운로드한 업데이트를 열 수 없습니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The downloaded update could not be opened."
+          }
+        }
+      }
+    },
+    "The hosted server receives the app name, bundle ID, version and local download URL to create an HTTPS manifest. The IPA and certificates stay on this device. Hosted Plist (HTTP) does not require a Local CA." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "호스팅 서버는 HTTPS 매니페스트를 만들기 위해 앱 이름, 번들 ID, 버전과 로컬 다운로드 URL을 받습니다. IPA와 인증서는 이 기기에 남습니다. 호스팅 Plist(HTTP)에는 로컬 CA가 필요하지 않습니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The hosted server receives the app name, bundle ID, version and local download URL to create an HTTPS manifest. The IPA and certificates stay on this device. Hosted Plist (HTTP) does not require a Local CA."
+          }
+        }
+      }
+    },
+    "The pairing file is invalid for this device. Import a fresh pairing file in Settings → Installation." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 기기에 사용할 수 없는 페어링 파일입니다. Feather 설정 → 설치에서 새 페어링 파일을 가져오세요."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The pairing file is invalid for this device. Import a fresh pairing file in Settings → Installation."
+          }
+        }
+      }
+    },
+    "The patch system adds the selected runtime to the app and its extensions before signing. Keep runtime dylibs and other tweaks in your own Files folder; this option downloads no payloads." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서명 전에 선택한 런타임을 앱과 확장 프로그램에 추가합니다. 런타임 .dylib와 트윅은 파일 앱의 내 폴더에 보관하세요. 이 옵션은 파일을 다운로드하지 않습니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The patch system adds the selected runtime to the app and its extensions before signing. Keep runtime dylibs and other tweaks in your own Files folder; this option downloads no payloads."
+          }
+        }
+      }
+    },
+    "The previous signed copy is no longer available." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전에 서명한 앱을 찾을 수 없습니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The previous signed copy is no longer available."
+          }
+        }
+      }
+    },
+    "The previous signing certificate is unavailable or expired. Select a valid certificate to continue." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기존 서명 인증서를 사용할 수 없거나 인증서가 만료되었습니다. 계속하려면 유효한 인증서를 선택하세요."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The previous signing certificate is unavailable or expired. Select a valid certificate to continue."
+          }
+        }
+      }
+    },
+    "The signed update has a different bundle ID from the previous copy." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "업데이트에 서명한 번들 ID가 기존 앱과 다릅니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The signed update has a different bundle ID from the previous copy."
+          }
+        }
+      }
+    },
+    "Thin to arm64" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "arm64 아키텍처만 유지"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thin to arm64"
+          }
+        }
+      }
+    },
+    "Tools" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "도구"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tools"
+          }
+        }
+      }
+    },
+    "Tweak Folder" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "트윅 폴더"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tweak Folder"
+          }
+        }
+      }
+    },
+    "Unverified Distribution" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "배포 유형 미확인"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unverified Distribution"
+          }
+        }
+      }
+    },
+    "Updates" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "업데이트"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Updates"
+          }
+        }
+      }
+    },
+    "Updates Available" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "업데이트 있음"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Updates Available"
+          }
+        }
+      }
+    },
+    "Upload" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "업로드"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Upload"
+          }
+        }
+      }
+    },
+    "Use Default Plist Server" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기본 Plist 서버 사용"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use Default Plist Server"
+          }
+        }
+      }
+    },
+    "When you tap Update on a signed app, Feather uses its saved signing settings and starts installation. You can also open the signing editor with Sign Update Version." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서명된 앱에서 업데이트를 누르면 기존 설정으로 다시 서명하고 설치를 시작합니다. 서명 설정을 확인하거나 변경하려면 ‘업데이트 버전 서명’을 선택하세요."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When you tap Update on a signed app, Feather uses its saved signing settings and starts installation. You can also open the signing editor with Sign Update Version."
+          }
+        }
+      }
+    },
+    "Could not find the app bundle." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앱 번들을 찾을 수 없습니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not find the app bundle."
+          }
+        }
+      }
+    },
+    "Could not open the app’s Info.plist." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앱의 Info.plist를 열 수 없습니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not open the app’s Info.plist."
+          }
+        }
+      }
+    },
+    "The signing certificate or provisioning profile is missing." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서명 인증서 또는 프로비저닝 프로파일이 없습니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The signing certificate or provisioning profile is missing."
+          }
+        }
+      }
+    },
+    "Could not remove the Mach-O load paths." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mach-O 로드 경로를 제거할 수 없습니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not remove the Mach-O load paths."
+          }
+        }
+      }
+    },
+    "Signing failed." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서명에 실패했습니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signing failed."
+          }
+        }
+      }
+    },
+    "The app is missing its bundle identifier." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앱에 번들 ID가 없습니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app is missing its bundle identifier."
+          }
+        }
+      }
+    },
+    "The install manifest URL is missing." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설치 매니페스트 URL이 없습니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The install manifest URL is missing."
+          }
+        }
+      }
+    },
+    "The local installation server returned an unexpected response." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로컬 설치 서버가 예상과 다른 응답을 반환했습니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The local installation server returned an unexpected response."
+          }
+        }
+      }
+    },
+    "Could not connect to the local installation server (%@). Check Local CA Trust in Installation settings or try Hosted Plist (HTTP).\n%@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로컬 설치 서버(%@)에 연결할 수 없습니다. 설치 설정에서 로컬 CA 신뢰를 확인하거나 호스팅 Plist(HTTP)를 사용해 보세요.\n%@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not connect to the local installation server (%@). Check Local CA Trust in Installation settings or try Hosted Plist (HTTP).\n%@"
+          }
+        }
+      }
+    },
+    "Hosted Manifest" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "호스팅 매니페스트"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hosted Manifest"
+          }
+        }
+      }
+    },
+    "Local HTTPS Manifest" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로컬 HTTPS 매니페스트"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Local HTTPS Manifest"
+          }
+        }
+      }
+    },
+    "Could not verify %@.\n%@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 확인에 실패했습니다.\n%@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not verify %@.\n%@"
+          }
+        }
+      }
+    },
+    "Could not verify the local IPA transfer.\n%@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로컬 IPA 전송을 확인할 수 없습니다.\n%@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not verify the local IPA transfer.\n%@"
+          }
+        }
+      }
+    },
+    "The generated IPA file is empty." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "생성된 IPA 파일이 비어 있습니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The generated IPA file is empty."
+          }
+        }
+      }
+    },
+    "The local IPA server did not return an HTTP response." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로컬 IPA 서버가 HTTP 응답을 반환하지 않았습니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The local IPA server did not return an HTTP response."
+          }
+        }
+      }
+    },
+    "The local IPA server returned HTTP %d when a partial response (206) was expected." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로컬 IPA 서버가 부분 응답(206) 대신 HTTP %d을(를) 반환했습니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The local IPA server returned HTTP %d when a partial response (206) was expected."
+          }
+        }
+      }
+    },
+    "The local IPA server reported a different file size from the generated IPA." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로컬 IPA 서버가 보고한 파일 크기가 생성된 IPA와 다릅니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The local IPA server reported a different file size from the generated IPA."
+          }
+        }
+      }
+    },
+    "The local IPA server response does not match the generated file." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로컬 IPA 서버의 응답이 생성된 파일과 일치하지 않습니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The local IPA server response does not match the generated file."
+          }
+        }
+      }
+    },
+    "The local IPA server sent more data than the one-byte check requested." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로컬 IPA 서버가 확인 요청에서 지정한 1바이트보다 많은 데이터를 보냈습니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The local IPA server sent more data than the one-byte check requested."
+          }
+        }
+      }
+    },
+    "The hosted plist server must be a valid HTTPS URL." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "호스팅 Plist 서버에 유효한 HTTPS URL을 입력하세요."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The hosted plist server must be a valid HTTPS URL."
+          }
+        }
+      }
+    },
+    "Could not build the hosted manifest URL." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "호스팅 매니페스트 URL을 만들 수 없습니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not build the hosted manifest URL."
+          }
+        }
+      }
+    },
+    "The plist server returned an invalid manifest or a different app download URL." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plist 서버가 유효하지 않은 매니페스트 또는 다른 앱 다운로드 URL을 반환했습니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The plist server returned an invalid manifest or a different app download URL."
+          }
+        }
+      }
+    },
+    "Choose an iOS IPA containing one main app with a valid bundle identifier and build version." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "유효한 번들 ID와 빌드 버전이 있는 기본 앱 하나를 포함한 iOS IPA를 선택하세요."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose an iOS IPA containing one main app with a valid bundle identifier and build version."
+          }
+        }
+      }
+    },
+    "Finish the current installation before importing another IPA." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "현재 설치를 완료한 뒤 다른 IPA를 가져오세요."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finish the current installation before importing another IPA."
+          }
+        }
+      }
+    },
+    "Local HTTPS is trusted for %@." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@의 로컬 HTTPS 인증서가 신뢰됩니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Local HTTPS is trusted for %@."
+          }
+        }
+      }
+    },
+    "HTTPS Plist Server" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HTTPS Plist 서버"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HTTPS Plist Server"
+          }
+        }
+      }
+    },
+    "Could not generate the local installation certificate." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not generate the local installation certificate."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로컬 설치 인증서를 생성할 수 없습니다."
+          }
+        }
+      }
+    },
+    "The local certificate has no supported localhost identity. Reset Local CA, then install and trust the replacement profile." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The local certificate has no supported localhost identity. Reset Local CA, then install and trust the replacement profile."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로컬 인증서가 지원되는 localhost 주소와 일치하지 않습니다. 로컬 CA를 재설정한 뒤 새 프로파일을 설치하고 신뢰하세요."
+          }
+        }
+      }
+    },
+    "Could not read the local HTTPS certificate." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not read the local HTTPS certificate."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로컬 HTTPS 인증서를 읽을 수 없습니다."
+          }
+        }
+      }
+    },
+    "Certificate trust evaluation failed." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Certificate trust evaluation failed."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "인증서 신뢰를 확인할 수 없습니다."
+          }
+        }
+      }
+    },
+    "Could not verify local HTTPS trust for %@. Install this Feather installation’s CA profile and enable full trust in iOS Settings → General → About → Certificate Trust Settings.\n%@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not verify local HTTPS trust for %@. Install this Feather installation’s CA profile and enable full trust in iOS Settings → General → About → Certificate Trust Settings.\n%@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@의 로컬 HTTPS 신뢰를 확인할 수 없습니다. 현재 Feather 설치본용 CA 프로파일을 설치하고 iOS 설정 → 일반 → 정보 → 인증서 신뢰 설정에서 전체 신뢰를 켜세요.\n%@"
+          }
+        }
+      }
+    },
+    "Allows HTTPS installation from Feather on this device. Enable full trust after installing." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allows HTTPS installation from Feather on this device. Enable full trust after installing."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 기기에서 Feather의 HTTPS 설치를 허용합니다. 프로파일을 설치한 뒤 전체 신뢰를 켜세요."
+          }
+        }
+      }
+    },
+    "The HTTPS certificate or private key is missing. Update SSL Certificates in Installation settings." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The HTTPS certificate or private key is missing. Update SSL Certificates in Installation settings."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HTTPS 인증서 또는 개인 키가 없습니다. 설치 설정에서 SSL 인증서를 업데이트하세요."
+          }
+        }
+      }
+    },
+    "Select an IPApatch-compatible runtime dylib before enabling IPApatch." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select an IPApatch-compatible runtime dylib before enabling IPApatch."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IPApatch를 켜기 전에 호환되는 런타임 .dylib를 선택하세요."
+          }
+        }
+      }
+    },
+    "IPApatch could not inject the runtime into %@." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IPApatch could not inject the runtime into %@."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IPApatch가 %@에 런타임을 주입하지 못했습니다."
+          }
+        }
+      }
+    },
+    "The custom entitlement file must contain a Plist dictionary." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The custom entitlement file must contain a Plist dictionary."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "사용자 지정 권한 파일은 Plist 딕셔너리 형식이어야 합니다."
+          }
+        }
+      }
+    },
+    "The provisioning profile %@ is invalid or expired." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The provisioning profile %@ is invalid or expired."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "프로비저닝 프로파일 %@이(가) 유효하지 않거나 만료되었습니다."
+          }
+        }
+      }
+    },
+    "No profile from the signing team allows %@. Add a matching extension profile." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No profile from the signing team allows %@. Add a matching extension profile."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "현재 서명 팀에 %@을(를) 허용하는 프로파일이 없습니다. 확장 프로그램에 해당하는 프로파일을 추가하세요."
+          }
+        }
+      }
+    },
+    "The provisioning identity for %@ is invalid." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The provisioning identity for %@ is invalid."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@의 프로비저닝 식별 정보가 유효하지 않습니다."
+          }
+        }
+      }
+    },
+    "The provisioning profile does not allow %@. Add a matching profile for this app or extension." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The provisioning profile does not allow %@. Add a matching profile for this app or extension."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "프로비저닝 프로파일이 %@을(를) 허용하지 않습니다. 앱 또는 확장 프로그램에 해당하는 프로파일을 추가하세요."
+          }
+        }
+      }
+    },
+    "The profile for %@ does not allow the %@ entitlement." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The profile for %@ does not allow the %@ entitlement."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@의 프로파일이 %@ 권한을 허용하지 않습니다."
+          }
+        }
+      }
+    },
+    "Removed the unsupported %@ entitlement from %@." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Removed the unsupported %@ entitlement from %@."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지원되지 않는 %1$@ 권한을 %2$@에서 제거했습니다."
+          }
+        }
+      }
+    },
+    "The %@ entitlement in %@ requires a profile that grants this capability." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The %@ entitlement in %@ requires a profile that grants this capability."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@에서 %1$@ 권한을 사용하려면 해당 권한이 포함된 프로파일이 필요합니다."
+          }
+        }
+      }
+    },
+    "Removed the %@ entitlement from %@ because its profile does not grant it." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Removed the %@ entitlement from %@ because its profile does not grant it."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@의 프로파일이 허용하지 않는 %1$@ 권한을 제거했습니다."
+          }
+        }
+      }
+    },
+    "The profile for %@ does not declare the custom %@ entitlement." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The profile for %@ does not declare the custom %@ entitlement."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@의 프로파일에 사용자 지정 권한 %@이(가) 없습니다."
+          }
+        }
+      }
+    },
+    "Update Available (%@)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update Available (%@)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "업데이트 있음(%@)"
+          }
+        }
+      }
+    },
+    "1 minute" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 minute"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1분"
+          }
+        }
+      }
+    },
+    "10 minutes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10 minutes"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10분"
+          }
+        }
+      }
+    },
+    "4 hours" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4 hours"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4시간"
+          }
+        }
+      }
+    },
+    "6 hours" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "6 hours"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "6시간"
+          }
+        }
+      }
+    },
+    "Feather uses the single-request upload route, with a 100 MB request limit." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feather uses the single-request upload route, with a 100 MB request limit."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "파일을 한 번의 요청으로 업로드하며, 요청당 최대 크기는 100MB입니다."
+          }
+        }
+      }
+    },
+    "Expires after 72 hours or 10 downloads per file." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expires after 72 hours or 10 downloads per file."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "파일마다 업로드 후 72시간이 지나거나 다운로드 횟수가 10회에 도달하면 만료됩니다."
+          }
+        }
+      }
+    },
+    "Files expire after 7 days." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Files expire after 7 days."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "파일은 7일 후 만료됩니다."
+          }
+        }
+      }
+    },
+    "The provider default is 7 to 365 days based on file size." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The provider default is 7 to 365 days based on file size."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "파일 크기에 따라 기본 보관 기간은 7일에서 365일입니다."
+          }
+        }
+      }
+    },
+    "Anonymous uploads expire after 3 days." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anonymous uploads expire after 3 days."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "익명으로 업로드한 파일은 3일 후 만료됩니다."
+          }
+        }
+      }
+    },
+    "Files expire after 14 days." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Files expire after 14 days."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "파일은 14일 후 만료됩니다."
           }
         }
       }

@@ -15,7 +15,8 @@ struct InstallPreviewView: View {
 	@Environment(\.dismiss) var dismiss
 
 	@AppStorage("Feather.useShareSheetForArchiving") private var _useShareSheet: Bool = false
-	@AppStorage("Feather.installationMethod") private var _installationMethod: Int = 0
+	@State private var _installationMethod: InstallationMethod
+	@State private var _showSigningWarnings = false
 	@State private var _isWebviewPresenting = false
 	@State private var _isOpeningInstallLink = false
 	@State private var _showInstallLinkError = false
@@ -26,15 +27,19 @@ struct InstallPreviewView: View {
 	
 	var app: AppInfoPresentable
 	private var original: OriginalIPAStore.Item? = nil
+	private var signingWarnings: [String] = []
 	@StateObject var viewModel: InstallerStatusViewModel
 	@StateObject var installer: ServerInstaller
 	
 	@State var isSharing: Bool
 	
-	init(app: AppInfoPresentable, isSharing: Bool = false) {
+	init(app: AppInfoPresentable, isSharing: Bool = false, signingWarnings: [String] = []) {
 		self.app = app
 		self.isSharing = isSharing
-		let viewModel = InstallerStatusViewModel(isIdevice: UserDefaults.standard.integer(forKey: "Feather.installationMethod") == 1)
+		self.signingWarnings = signingWarnings
+		let method = InstallationMethod.current
+		self.__installationMethod = State(initialValue: method)
+		let viewModel = InstallerStatusViewModel(isIdevice: method == .iDevice)
 		self._viewModel = StateObject(wrappedValue: viewModel)
 		self._installer = StateObject(wrappedValue: ServerInstaller(app: app, viewModel: viewModel))
 	}
@@ -43,7 +48,9 @@ struct InstallPreviewView: View {
         self.app = original
         self.original = original
         self.isSharing = false
-        let model = InstallerStatusViewModel(isIdevice: UserDefaults.standard.integer(forKey: "Feather.installationMethod") == 1)
+        let method = InstallationMethod.current
+        self.__installationMethod = State(initialValue: method)
+        let model = InstallerStatusViewModel(isIdevice: method == .iDevice)
         self._viewModel = StateObject(wrappedValue: model)
         let metadata = InstallationTransport.Metadata(identifier: original.metadata.identifier,
             name: original.metadata.name, version: original.metadata.build)
@@ -68,6 +75,15 @@ struct InstallPreviewView: View {
 		.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
 		.background(Color(UIColor.secondarySystemBackground))
 		.cornerRadius(cornerRadius)
+		.overlay(alignment: .topTrailing) {
+			if !signingWarnings.isEmpty {
+				Button { _showSigningWarnings = true } label: {
+					Image(systemName: "exclamationmark.circle")
+						.frame(width: 44, height: 44)
+				}
+				.accessibilityLabel(.localized("Signing Compatibility"))
+			}
+		}
 		.padding()
 		.sheet(isPresented: $_isWebviewPresenting) {
 			SafariRepresentableView(url: installer.pageEndpoint).ignoresSafeArea()
@@ -77,8 +93,13 @@ struct InstallPreviewView: View {
 		} message: {
 			Text(.localized("iOS could not open the installation link. Tap Install to retry, or turn off Bypass Safari Web View in Installation settings."))
 		}
+		.alert(.localized("Signing Compatibility"), isPresented: $_showSigningWarnings) {
+			Button(.localized("OK"), role: .cancel) {}
+		} message: {
+			Text(signingWarnings.prefix(12).joined(separator: "\n"))
+		}
 		.onReceive(viewModel.$status) { newStatus in
-			if _installationMethod == 0 {
+			if _installationMethod == .server {
 				if case .sendingPayload = newStatus {
 					_isWebviewPresenting = false
 				}
@@ -131,9 +152,9 @@ struct InstallPreviewView: View {
 	@ViewBuilder
 	private func _button() -> some View {
 		ZStack {
-			if canRetryHandoff, !isSharing, _installationMethod == 0 {
+			if canRetryHandoff, !isSharing, _installationMethod == .server {
 				Button { openInstallHandoff() } label: {
-					NBButton("Install", systemImage: "arrow.down.app", style: .text)
+					NBButton(.localized("Install"), systemImage: "arrow.down.app", style: .text)
 				}
 				.disabled(_isOpeningInstallLink)
 				.padding()
@@ -142,7 +163,7 @@ struct InstallPreviewView: View {
 				Button {
 					UIApplication.openApp(with: app.identifier ?? "")
 				} label: {
-					NBButton("Open", systemImage: "", style: .text)
+					NBButton(.localized("Open"), systemImage: "", style: .text)
 				}
 				.padding()
 				.compatTransition()
@@ -155,7 +176,7 @@ struct InstallPreviewView: View {
 	private func _install() {
 		guard !_hasStarted else { return }
 		_hasStarted = true
-		guard isSharing || app.identifier != Bundle.main.bundleIdentifier! || _installationMethod == 1 else {
+		guard isSharing || app.identifier != Bundle.main.bundleIdentifier || _installationMethod == .iDevice else {
 			UIAlertController.showAlertWithOk(
 				title: .localized("Install"),
 				message: .localized("You cannot update ‘%@‘ with itself, please use an alternative tool to update it.", arguments: Bundle.main.name)
@@ -179,14 +200,14 @@ struct InstallPreviewView: View {
                 }
 				
 				if await !isSharing {
-					if await _installationMethod == 0 {
+					if await _installationMethod == .server {
 						try await installer.start(package: packageUrl)
 						await MainActor.run {
 							guard _isPreviewActive else { return }
 							viewModel.status = .ready
 							openInstallHandoff()
 						}
-					} else if await _installationMethod == 1 {
+					} else {
 						let handler = await InstallationProxy(viewModel: viewModel)
 						try await handler.install(at: packageUrl, suspend: app.identifier == Bundle.main.bundleIdentifier!)
 					}

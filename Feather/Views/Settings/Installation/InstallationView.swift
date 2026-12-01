@@ -10,40 +10,39 @@ import NimbleViews
 
 // MARK: - View
 struct InstallationView: View {
-	@AppStorage("Feather.installationMethod") private var _installationMethod: Int = 0
+	@AppStorage(InstallationMethod.preferenceKey) private var _installationMethod: InstallationMethod = .server
+	@ObservedObject private var _deviceConnection = DeviceConnection.shared
 	@State private var _showMethodChangedAlert = false
-
-	private let _installationMethods: [String] = [
-		.localized("Server"),
-		.localized("idevice")
-	]
 	
 	// MARK: Body
 	var body: some View {
 		NBList(.localized("Installation")) {
 			Section {
-				Picker(.localized("Installation Type"), systemImage: "arrow.down.app", selection: $_installationMethod) {
-					ForEach(_installationMethods.indices, id: \.description) { index in
-						Text(_installationMethods[index]).tag(index)
+				Picker(.localized("Installation Method"), systemImage: "arrow.down.app", selection: Binding(
+					get: { _installationMethod }, set: {
+						guard _installationMethod != $0 else { return }
+						_installationMethod = $0
+						_showMethodChangedAlert = $0 == .iDevice
+					}
+				)) {
+					ForEach(InstallationMethod.allCases, id: \.rawValue) { method in
+						Text(method.title).tag(method)
 					}
 				}
+				.disabled(_deviceConnection.isConnecting)
 			} footer: {
-				Text(.localized("Server (Recommended):\nUses a locally hosted server and itms-services:// to install applications.\n\nIDevice (advanced):\nUses a VPN and a pairing file. Writes to AFC and manually calls installd, while monitoring install progress by using a callback\nAdvantage: It is very reliable, does not need SSL certificates or a externally hosted server. Rather, works similarly to a computer."))
+				Text(.localized("Server uses an installation link. iDevice uses a loopback VPN and this device’s pairing file to install through AFC."))
 			}
 			
-			if _installationMethod == 0 {
+			if _installationMethod == .server {
 				ServerView()
-			} else if _installationMethod == 1 {
+			} else {
 				TunnelView()
 			}
 		}
-		.onChange(of: _installationMethod) { newValue in
-			guard newValue == 1 else { return }
-			_showMethodChangedAlert = true
-		}
 		.alert(.localized("Advanced Installation Method"), isPresented: $_showMethodChangedAlert) {
 			Button(.localized("Switch Back"), role: .destructive) {
-				_installationMethod = 0
+				_installationMethod = .server
 			}
 			Button(.localized("OK"), role: .cancel) {}
 		} message: {

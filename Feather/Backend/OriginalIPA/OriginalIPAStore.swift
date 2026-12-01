@@ -55,7 +55,7 @@ final class OriginalIPAStore: ObservableObject {
             guard actual == size else { throw OriginalIPAMetadata.Failure() }
             while items.reduce(Int64(size), { $0 + $1.size }) > maxBytes {
                 guard let oldest = items.last(where: { !active.contains($0.id) }) else {
-                    throw InstallationTransport.Failure(message: "Finish the current installation before importing another IPA.")
+                    throw InstallationTransport.Failure(message: .localized("Finish the current installation before importing another IPA."))
                 }
                 remove(oldest)
             }

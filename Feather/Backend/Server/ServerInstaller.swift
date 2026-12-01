@@ -49,7 +49,7 @@ class ServerInstaller: Identifiable, ObservableObject {
 
     func start(package: URL) async throws {
         guard !metadata.identifier.isEmpty else {
-            throw InstallationTransport.Failure(message: "The app is missing its bundle identifier.")
+            throw InstallationTransport.Failure(message: .localized("The app is missing its bundle identifier."))
         }
         let sample = try InstallationPayloadProbe.Sample(file: package)
         let preferred = UserDefaults.standard.string(forKey: "Feather.localInstallHost") ?? InstallationTransport.preferredLocalHost
@@ -73,7 +73,7 @@ class ServerInstaller: Identifiable, ObservableObject {
             selectedManifest = try method.usesHostedManifest
                 ? InstallationTransport.hostedManifest(server: hostedServer, metadata: metadata, payload: payloadEndpoint)
                 : plistEndpoint
-            guard let selectedManifest else { throw InstallationTransport.Failure(message: "Missing installation manifest URL.") }
+            guard let selectedManifest else { throw InstallationTransport.Failure(message: .localized("The install manifest URL is missing.")) }
             content = try InstallationRequestHandler(sessionID: id, metadata: metadata, manifest: plistEndpoint,
                 payload: payloadEndpoint, selectedManifest: selectedManifest, package: package) { [weak self] stage in
                     switch stage {
@@ -104,13 +104,16 @@ class ServerInstaller: Identifiable, ObservableObject {
                 let (data, response) = try await session.data(from: url)
                 guard (response as? HTTPURLResponse)?.statusCode == 200,
                       data == Data(id.uuidString.utf8) else {
-                    throw InstallationTransport.Failure(message: "Unexpected response from the local installation server.")
+                    throw InstallationTransport.Failure(message: .localized("The local installation server returned an unexpected response."))
                 }
                 host = candidate
                 return
             } catch { lastError = error }
         }
-        throw InstallationTransport.Failure(message: "Cannot connect to the local installation server (\(candidates.joined(separator: ", "))): \(lastError?.localizedDescription ?? "Unknown error"). Check Local CA Trust in Installation settings, or try Hosted Plist (HTTP).")
+        throw InstallationTransport.Failure(message: .localized(
+            "Could not connect to the local installation server (%@). Check Local CA Trust in Installation settings or try Hosted Plist (HTTP).\n%@",
+            arguments: candidates.joined(separator: ", "), lastError?.localizedDescription ?? .localized("Unknown")
+        ))
     }
 
     private func checkManifestAndPayload(sample: InstallationPayloadProbe.Sample) async throws {
@@ -121,17 +124,17 @@ class ServerInstaller: Identifiable, ObservableObject {
         if !method.usesHostedManifest { configuration.connectionProxyDictionary = [:] }
         let session = URLSession(configuration: configuration)
         defer { session.invalidateAndCancel() }
-        let label = method.usesHostedManifest ? "Hosted manifest" : "Local HTTPS manifest"
+        let label = method.usesHostedManifest ? String.localized("Hosted Manifest") : String.localized("Local HTTPS Manifest")
         do {
             var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData)
             request.setValue("1", forHTTPHeaderField: InstallationRequestHandler.preflightHeader)
             let (data, response) = try await session.data(for: request)
             guard let response = response as? HTTPURLResponse, response.statusCode == 200 else {
-                throw InstallationTransport.Failure(message: "HTTP \((response as? HTTPURLResponse)?.statusCode ?? 0).")
+                throw InstallationTransport.Failure(message: .localized("The server returned HTTP %d.", arguments: (response as? HTTPURLResponse)?.statusCode ?? 0))
             }
             try InstallationTransport.validateManifest(data, metadata: metadata, payload: payloadEndpoint)
         } catch {
-            throw InstallationTransport.Failure(message: "\(label) check failed: \(error.localizedDescription)")
+            throw InstallationTransport.Failure(message: .localized("Could not verify %@.\n%@", arguments: label, error.localizedDescription))
         }
         // HEAD has no body: expectedContentLength may be zero/unknown even
         // when the file exists. Verify one real byte with the same URLSession
@@ -139,7 +142,7 @@ class ServerInstaller: Identifiable, ObservableObject {
         do {
             try await InstallationPayloadProbe.check(url: payloadEndpoint, sample: sample)
         } catch {
-            throw InstallationTransport.Failure(message: "Local IPA transfer check failed: \(error.localizedDescription)")
+            throw InstallationTransport.Failure(message: .localized("Could not verify the local IPA transfer.\n%@", arguments: error.localizedDescription))
         }
     }
 

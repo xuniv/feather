@@ -39,12 +39,12 @@ enum EntitlementPolicy {
               let dot = pattern.firstIndex(of: "."),
               let team = (profile["TeamIdentifier"] as? [String])?.first,
               !team.isEmpty, !bundleID.isEmpty, !bundleID.contains("*") else {
-            throw Failure(message: "Invalid provisioning identity for \(bundleID).")
+            throw Failure(message: String(format: NSLocalizedString("The provisioning identity for %@ is invalid.", comment: ""), bundleID))
         }
         let prefix = String(pattern[..<dot])
         let appID = prefix + "." + bundleID
         guard matches(appID, pattern: pattern) else {
-            throw Failure(message: "The provisioning profile does not allow \(bundleID). Add a matching profile for this app or extension.")
+            throw Failure(message: String(format: NSLocalizedString("The provisioning profile does not allow %@. Add a matching profile for this app or extension.", comment: ""), bundleID))
         }
         return (appID, team)
     }
@@ -102,22 +102,24 @@ enum EntitlementPolicy {
                 if permits(value, by: permission) {
                     result[key] = value
                 } else if custom[key] != nil || (key == "get-task-allow" && enableJIT) {
-                    throw Failure(message: "\(bundleID): the profile does not permit entitlement \(key).")
+                    throw Failure(message: String(format: NSLocalizedString("The profile for %@ does not allow the %@ entitlement.", comment: ""), bundleID, key))
                 } else if ["aps-environment", "com.apple.developer.icloud-container-environment"].contains(key),
                           let environment = permission as? String, !environment.contains("*") {
                     // Environment values come from the selected profile, not the old signer.
                     result[key] = environment
                 } else {
-                    warnings.append("\(bundleID): removed unsupported \(key).")
+                    warnings.append(String(format: NSLocalizedString("Removed the unsupported %@ entitlement from %@.", comment: ""), key, bundleID))
                 }
             } else if key.hasPrefix("com.apple.developer.") || key.hasPrefix("com.apple.private.") || restrictedKeys.contains(key) {
                 if custom[key] != nil || (key == "get-task-allow" && enableJIT) {
-                    throw Failure(message: "\(bundleID): entitlement \(key) needs a provisioning profile with that capability.")
+                    throw Failure(message: String(format: NSLocalizedString("The %@ entitlement in %@ requires a profile that grants this capability.", comment: ""), key, bundleID))
                 }
-                warnings.append("\(bundleID): removed unprovisioned \(key).")
+                warnings.append(String(format: NSLocalizedString("Removed the %@ entitlement from %@ because its profile does not grant it.", comment: ""), key, bundleID))
             } else {
                 result[key] = value
-                if custom[key] != nil { warnings.append("\(bundleID): custom entitlement \(key) is not declared by the profile.") }
+                if custom[key] != nil {
+                    warnings.append(String(format: NSLocalizedString("The profile for %@ does not declare the custom %@ entitlement.", comment: ""), bundleID, key))
+                }
             }
         }
         // Profile-only capabilities must not be copied as wildcard grants.

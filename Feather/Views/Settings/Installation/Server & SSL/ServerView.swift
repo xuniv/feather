@@ -93,7 +93,7 @@ struct ServerView: View {
 						do {
 							let host = try LocalTLSAuthority.shared.hostCandidates(preferred: _localHost)[0]
 							try LocalTLSAuthority.shared.requireTrust(host: host)
-							UIAlertController.showAlertWithOk(title: .localized("Local CA"), message: "Local HTTPS is trusted for \(host).")
+							UIAlertController.showAlertWithOk(title: .localized("Local CA"), message: .localized("Local HTTPS is trusted for %@.", arguments: host))
 						} catch { showError(error) }
 					}
 					Button(.localized("Reset Local CA"), role: .destructive) { _resetCA = true }
@@ -103,7 +103,7 @@ struct ServerView: View {
 			}
 			if method.usesHostedManifest {
 				Section {
-					TextField("HTTPS Plist Server", text: $_hostedServer)
+					TextField(.localized("HTTPS Plist Server"), text: $_hostedServer)
 						.textInputAutocapitalization(.never)
 						.autocorrectionDisabled()
 						.keyboardType(.URL)

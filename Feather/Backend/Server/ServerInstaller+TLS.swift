@@ -24,7 +24,7 @@ extension ServerInstaller {
 			pem = LocalTLSAuthority.shared.keyURL
 		} else {
 			guard let certificate = Self.getUrl("server", ext: "crt"), let key = Self.getUrl("server", ext: "pem") else {
-				throw InstallationTransport.Failure(message: "Missing HTTPS certificate or private key. Update SSL Certificates in Installation settings.")
+				throw InstallationTransport.Failure(message: .localized("The HTTPS certificate or private key is missing. Update SSL Certificates in Installation settings."))
 			}
 			crt = certificate
 			pem = key

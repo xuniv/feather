@@ -33,6 +33,10 @@ jobs:
         run: |
           swiftc Feather/Backend/Server/InstallationTransport.swift Feather/Backend/Server/InstallationPayloadProbe.swift Tests/Installation/main.swift -o "$RUNNER_TEMP/installation-tests"
           "$RUNNER_TEMP/installation-tests"
+      - name: Update version ordering and installed app metadata
+        run: |
+          swiftc Feather/Backend/Observable/AppVersionOrder.swift Feather/Backend/Device/InstalledApp.swift Tests/Updates/main.swift -o "$RUNNER_TEMP/update-tests"
+          "$RUNNER_TEMP/update-tests"
       - name: Local installation listeners
         run: bash Tests/Installation/integration.sh
       - name: Unsigned IPA validation

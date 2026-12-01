@@ -44,33 +44,37 @@ enum FR {
 		}
 	}
 	
+	@MainActor
 	static func signPackageFile(
 		_ app: AppInfoPresentable,
 		using options: Options,
 		icon: UIImage?,
 		certificate: CertificatePair?,
-		sourceProvenance: SourceAppProvenance? = nil,
-		completion: @escaping (Error?, [String]) -> Void
-	) {
-		Task.detached {
-			let handler = SigningHandler(app: app, options: options, sourceProvenance: sourceProvenance)
-			handler.appCertificate = certificate
-			handler.appIcon = icon
-			
+		sourceProvenance: SourceAppProvenance? = nil
+	) async throws -> (app: Signed, warnings: [String]) {
+		let handler = SigningHandler(app: app, options: options, sourceProvenance: sourceProvenance)
+		handler.appCertificate = certificate
+		handler.appIcon = icon
+		let work = Task.detached(priority: .userInitiated) {
 			do {
+				try Task.checkCancellation()
 				try await handler.copy()
 				try await handler.modify()
 				try? await handler.clean()
-				await MainActor.run {
-					completion(nil, handler.warnings)
-				}
 			} catch {
 				try? await handler.clean()
-				await MainActor.run {
-					completion(error, [])
-				}
+				throw error
 			}
 		}
+		try await withTaskCancellationHandler {
+			try await work.value
+		} onCancel: {
+			work.cancel()
+		}
+		guard let signed = Storage.shared.signedApp(withUUID: handler.signedUUID) else {
+			throw SigningFileHandlerError.appNotFound
+		}
+		return (signed, handler.warnings)
 	}
 	
 	static func handleCertificateFiles(

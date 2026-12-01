@@ -75,7 +75,7 @@ enum InstallationTransport {
         guard var components = URLComponents(string: server), components.scheme == "https",
               let host = components.host, !host.isEmpty, components.user == nil, components.password == nil,
               components.fragment == nil else {
-            throw Failure(message: "The hosted plist server must be a valid HTTPS URL.")
+            throw Failure(message: NSLocalizedString("The hosted plist server must be a valid HTTPS URL.", comment: ""))
         }
         // The default plistworker escapes XML itself. Older custom plistserver
         // endpoints expect XML-escaped values because they interpolate verbatim.
@@ -90,7 +90,7 @@ enum InstallationTransport {
         ]
         // The plistserver API uses form decoding, where an unescaped '+' means space.
         components.percentEncodedQuery = components.percentEncodedQuery?.replacingOccurrences(of: "+", with: "%2B")
-        guard let url = components.url else { throw Failure(message: "Could not build the hosted manifest URL.") }
+        guard let url = components.url else { throw Failure(message: NSLocalizedString("Could not build the hosted manifest URL.", comment: "")) }
         return url
     }
 
@@ -128,7 +128,7 @@ enum InstallationTransport {
               let assets = items[0]["assets"] as? [[String: Any]],
               let package = assets.first(where: { $0["kind"] as? String == "software-package" }),
               package["url"] as? String == payload.absoluteString else {
-            throw Failure(message: "The plist server returned an invalid manifest or a different app/payload URL.")
+            throw Failure(message: NSLocalizedString("The plist server returned an invalid manifest or a different app download URL.", comment: ""))
         }
     }
 

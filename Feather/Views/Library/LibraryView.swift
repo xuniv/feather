@@ -13,11 +13,13 @@ import NimbleViews
 struct LibraryView: View {
 	@StateObject var downloadManager = DownloadManager.shared
 	@StateObject var updateManager = UpdateManager.shared
+	@ObservedObject private var _deviceConnection = DeviceConnection.shared
+	@AppStorage(InstallationMethod.preferenceKey) private var _installationMethod: InstallationMethod = .server
+	@State private var _installationMethodError: String?
 	
 	@State private var _selectedInfoAppPresenting: AnyApp?
 	@State private var _selectedSigningAppPresenting: SigningRequest?
-	@State private var _readyUpdateSigning: SigningRequest?
-	@State private var _isDownloadingUpdate = false
+	@State private var _installAfterSigning: AnyApp?
 	@State private var _selectedInstallAppPresenting: AnyApp?
 	@State private var _selectedUploadAppPresenting: AnyApp?
 	@State private var _isImportingPresenting = false
@@ -145,6 +147,12 @@ struct LibraryView: View {
 					}
 				} else {
 					ToolbarItem(placement: .topBarTrailing) {
+						_installationMethodButton
+					}
+					if #available(iOS 26.0, *) {
+						ToolbarSpacer(.fixed, placement: .topBarTrailing)
+					}
+					ToolbarItem(placement: .topBarTrailing) {
 						Button {
 							Task {
 								await _checkForUpdates()
@@ -184,8 +192,11 @@ struct LibraryView: View {
 			.sheet(item: $_selectedUploadAppPresenting) { app in
 				HostedIPAUploadView(app: app.base)
 			}
-			.fullScreenCover(item: $_selectedSigningAppPresenting) { request in
-				SigningView(request: request)
+			.fullScreenCover(item: $_selectedSigningAppPresenting, onDismiss: {
+				_selectedInstallAppPresenting = _installAfterSigning
+				_installAfterSigning = nil
+			}) { request in
+				SigningView(request: request) { _installAfterSigning = AnyApp(base: $0) }
 					.compatNavigationTransition(id: request.previousVersion?.uuid ?? request.app.uuid ?? "", ns: _namespace)
 			}
 			.sheet(isPresented: $_isImportingPresenting) {
@@ -216,10 +227,12 @@ struct LibraryView: View {
 					}
 				}
 			}
-			.onReceive(NotificationCenter.default.publisher(for: Notification.Name("Feather.installApp"))) { _ in
-				if let latest = _signedApps.first {
-					_selectedInstallAppPresenting = AnyApp(base: latest)
-				}
+			.alert(.localized("Switched to Server Installation"), isPresented: Binding(
+				get: { _installationMethodError != nil }, set: { if !$0 { _installationMethodError = nil } }
+			)) {
+				Button(.localized("OK"), role: .cancel) {}
+			} message: {
+				Text(_installationMethodError ?? "")
 			}
 			.onChange(of: _editMode) { mode in
 				if mode == .inactive {
@@ -229,20 +242,47 @@ struct LibraryView: View {
 			.onChange(of: updateManager.isChecking) { isChecking in
 				_handleUpdateCheckStateChange(isChecking)
 			}
-			.onChange(of: _canPresentSigning) { _ in _presentUpdateSigningIfReady() }
-			.onAppear { _presentUpdateSigningIfReady() }
 		}
 	}
 }
 
 // MARK: - Extension: View
 extension LibraryView {
+	private var _installationMethodButton: some View {
+		Button {
+			if _installationMethod == .iDevice {
+				_installationMethod = .server
+				return
+			}
+			Task {
+				do {
+					try await _deviceConnection.verifyInstallation()
+					_installationMethod = .iDevice
+				} catch {
+					_installationMethod = .server
+					_installationMethodError = error.localizedDescription
+				}
+			}
+		} label: {
+			HStack(spacing: 5) {
+				if _deviceConnection.isConnecting { ProgressView().controlSize(.small) }
+				else { Image(systemName: _installationMethod.symbol) }
+				Text(_installationMethod.title)
+					.font(.subheadline.weight(.semibold))
+					.lineLimit(1)
+					.minimumScaleFactor(0.8)
+			}
+		}
+		.disabled(_deviceConnection.isConnecting)
+		.accessibilityLabel(.localized("Installation Method"))
+		.accessibilityValue(_deviceConnection.isConnecting ? .localized("Checking Device Connection…") : _installationMethod.title)
+		.accessibilityHint(Text(verbatim: .localized("Switch to %@", arguments: (_installationMethod == .server ? InstallationMethod.iDevice : .server).title)))
+	}
+
 	private func _libraryCell(for app: AppInfoPresentable) -> some View {
 		LibraryCellView(
 			app: app,
 			importedUpdate: { updateManager.importedApp(for: $0, in: Array(_importedApps)) },
-			prepareUpdate: _prepareSignedUpdate,
-			isPreparingUpdate: _isDownloadingUpdate || _readyUpdateSigning != nil,
 			selectedInfoAppPresenting: $_selectedInfoAppPresenting,
 			selectedSigningAppPresenting: $_selectedSigningAppPresenting,
 			selectedInstallAppPresenting: $_selectedInstallAppPresenting,
@@ -302,48 +342,6 @@ extension LibraryView {
 		)
 	}
 
-	private var _canPresentSigning: Bool {
-		_selectedSigningAppPresenting == nil && _selectedInfoAppPresenting == nil
-			&& _selectedInstallAppPresenting == nil && _selectedUploadAppPresenting == nil
-			&& !_isImportingPresenting && !_isDownloadingPresenting
-	}
-
-	private func _prepareSignedUpdate(_ signed: Signed, _ update: AppUpdate, _ imported: Imported?) {
-		guard !_isDownloadingUpdate, _readyUpdateSigning == nil else { return }
-		if let imported {
-			_readyUpdateSigning = SigningRequest(app: imported, previousVersion: signed, sourceProvenance: update.sourceProvenance)
-			_presentUpdateSigningIfReady()
-			return
-		}
-
-		_isDownloadingUpdate = true
-		_ = downloadManager.startDownload(
-			from: update.downloadURL,
-			id: "FeatherManualDownload_Update_\(update.localUUID)",
-			sourceProvenance: update.sourceProvenance
-		) { result in
-			_isDownloadingUpdate = false
-			switch result {
-			case .success(let uuid):
-				guard signed.managedObjectContext != nil, !signed.isDeleted,
-					let updated = Storage.shared.importedApp(withUUID: uuid) else { return }
-				_readyUpdateSigning = SigningRequest(app: updated, previousVersion: signed, sourceProvenance: update.sourceProvenance)
-				_presentUpdateSigningIfReady()
-			case .failure(let error):
-				guard !(error is CancellationError) else { return }
-				UIAlertController.showAlertWithOk(title: .localized("Download Update"), message: error.localizedDescription)
-			}
-		}
-	}
-
-	private func _presentUpdateSigningIfReady() {
-		guard _canPresentSigning, let request = _readyUpdateSigning else { return }
-		_readyUpdateSigning = nil
-		guard let signed = request.previousVersion, signed.managedObjectContext != nil, !signed.isDeleted,
-			Storage.shared.getAppDirectory(for: request.app) != nil else { return }
-		_selectedSigningAppPresenting = request
-	}
-	
 	private func _handleUpdateCheckStateChange(_ isChecking: Bool) {
 		if isChecking {
 			_isUpdateCheckCompleteVisible = false

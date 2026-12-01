@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Release tag matching Feather.xcconfig (for example v2.9.0-9)
+        description: Release tag matching Feather.xcconfig
         required: true
         type: string
 
@@ -18,7 +18,7 @@ concurrency:
 jobs:
   build:
     if: github.ref == 'refs/heads/main'
-    runs-on: macos-latest
+    runs-on: macos-26-intel
     timeout-minutes: 30
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
@@ -50,6 +50,8 @@ jobs:
           bash Tests/Signing/native.sh
           swiftc Feather/Backend/Server/InstallationTransport.swift Feather/Backend/Server/InstallationPayloadProbe.swift Tests/Installation/main.swift -o "$RUNNER_TEMP/installation-tests"
           "$RUNNER_TEMP/installation-tests"
+          swiftc Feather/Backend/Observable/AppVersionOrder.swift Feather/Backend/Device/InstalledApp.swift Tests/Updates/main.swift -o "$RUNNER_TEMP/update-tests"
+          "$RUNNER_TEMP/update-tests"
           python3 Tests/Signing/test_unsigned_ipa.py
       - name: Build without signing credentials
         run: |

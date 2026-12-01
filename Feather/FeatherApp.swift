@@ -18,6 +18,7 @@ struct FeatherApp: App {
 	let heartbeat = HeartbeatManager.shared
 	
 	@StateObject var downloadManager = DownloadManager.shared
+	@StateObject private var _signedUpdates = SignedUpdateFlow.shared
 	let storage = Storage.shared
 	
 	var body: some Scene {
@@ -25,10 +26,38 @@ struct FeatherApp: App {
 			VStack {
 				DownloadHeaderView(downloadManager: downloadManager)
 					.transition(.move(edge: .top).combined(with: .opacity))
+				if let status = _signedUpdates.status,
+					_signedUpdates.activeDownload.map({ !downloadManager.isManualDownload($0.id) }) ?? true {
+					HStack {
+						ProgressView(status)
+						Spacer()
+						if _signedUpdates.activeDownload != nil {
+							Button(.localized("Cancel")) { _signedUpdates.cancelDownload() }
+						}
+					}
+					.padding(.horizontal)
+					.padding(.top, 8)
+				}
 				VariedTabbarView()
-					.environment(\.managedObjectContext, storage.context)
+					.disabled(_signedUpdates.status != nil)
 					.onOpenURL(perform: _handleURL)
 					.transition(.move(edge: .top).combined(with: .opacity))
+			}
+			.environment(\.managedObjectContext, storage.context)
+			.fullScreenCover(item: $_signedUpdates.signingRequest, onDismiss: _signedUpdates.didDismissEditor) { request in
+				SigningView(request: request, onSigned: _signedUpdates.didSignInEditor)
+			}
+			.sheet(item: $_signedUpdates.installation) { update in
+				InstallPreviewView(app: update.app, signingWarnings: update.warnings)
+					.presentationDetents([.height(200)])
+					.presentationDragIndicator(.visible)
+			}
+			.alert(.localized("Update"), isPresented: Binding(
+				get: { _signedUpdates.error != nil }, set: { if !$0 { _signedUpdates.error = nil } }
+			)) {
+				Button(.localized("OK"), role: .cancel) {}
+			} message: {
+				Text(_signedUpdates.error ?? "")
 			}
 			.task(id: scenePhase) {
 				if scenePhase == .active { await UploadProviderStore.shared.refresh() }
@@ -37,7 +66,7 @@ struct FeatherApp: App {
 			.onReceive(NotificationCenter.default.publisher(for: .heartbeatInvalidHost)) { _ in
 				DispatchQueue.main.async {
 					UIAlertController.showAlertWithOk(
-						title: "InvalidHostID",
+						title: .localized("Invalid Pairing File"),
 						message: .localized("Your pairing file is invalid and is incompatible with your device, please import a valid pairing file.")
 					)
 				}

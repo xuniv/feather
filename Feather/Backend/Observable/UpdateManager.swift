@@ -6,6 +6,7 @@
 //
 
 import AltSourceKit
+import Combine
 import CoreData
 import Foundation
 import NimbleJSON
@@ -20,6 +21,24 @@ struct AppUpdate: Identifiable, Equatable {
 	let downloadURL: URL
 	let sourceURL: URL
 	let sourceProvenance: SourceAppProvenance
+	var localBuild: String?
+	var remoteBuild: String?
+
+	var versionOrder: ComparisonResult? {
+		guard let localVersion else { return nil }
+		let order = AppVersionOrder.compare(remoteVersion, localVersion)
+		if order == .orderedSame, let localBuild, let remoteBuild {
+			return AppVersionOrder.compare(remoteBuild, localBuild)
+		}
+		return order
+	}
+
+	var isConfirmedNewer: Bool { versionOrder == .orderedDescending }
+}
+
+struct InstalledAppUpdate {
+	let available: AppUpdate
+	let signedCopy: Signed?
 }
 
 @MainActor
@@ -45,23 +64,31 @@ final class UpdateManager: ObservableObject {
 		let storage = Storage.shared
 		var manualImport: Imported?
 		for app in apps {
+			guard matchesIPA(app, for: update) else { continue }
 			if let metadata = storage.sourceMetadata(for: app) {
 				guard metadata.sourceAppIdentifier == update.bundleIdentifier,
 					metadata.sourceAppVersion == update.remoteVersion,
 					let repository = metadata.sourceRepositoryURL,
-					_matchesStoredRepository(storedSourceURL: repository, sourceURL: update.sourceURL),
-					storage.getAppDirectory(for: app) != nil else { continue }
+					_matchesStoredRepository(storedSourceURL: repository, sourceURL: update.sourceURL) else { continue }
 				return app
 			}
 			if manualImport == nil,
-				app.identifier == update.bundleIdentifier,
-				app.version == update.remoteVersion,
-				app.source.map({ _matchesStoredRepository(storedSourceURL: $0, sourceURL: update.sourceURL) }) ?? true,
-				storage.getAppDirectory(for: app) != nil {
+				app.source.map({ _matchesStoredRepository(storedSourceURL: $0, sourceURL: update.sourceURL) }) ?? true {
 				manualImport = app
 			}
 		}
 		return manualImport
+	}
+
+	func matchesIPA(_ app: Imported, for update: AppUpdate) -> Bool {
+		guard app.identifier == update.bundleIdentifier,
+			let directory = Storage.shared.getAppDirectory(for: app), let bundle = Bundle(url: directory),
+			bundle.bundleIdentifier == update.bundleIdentifier,
+			let version = bundle.infoDictionary?["CFBundleShortVersionString"] as? String ?? app.version,
+			AppVersionOrder.compare(version, update.remoteVersion) == .orderedSame else { return false }
+		guard let expected = update.remoteBuild else { return true }
+		guard let build = bundle.infoDictionary?["CFBundleVersion"] as? String else { return false }
+		return AppVersionOrder.compare(build, expected) == .orderedSame
 	}
 	
 	func checkForUpdates(
@@ -79,7 +106,39 @@ final class UpdateManager: ObservableObject {
 		let repositories = await _fetchRepositories(from: sources)
 		updates = _findUpdates(repositories: repositories, localApps: localApps)
 	}
-	
+
+	func checkInstalledApps(_ apps: [InstalledApp], sources: [AltSource], signed: [Signed]) async -> [String: InstalledAppUpdate]? {
+		let repositories = await _fetchRepositories(from: sources)
+		guard !repositories.isEmpty else { return nil }
+		let linkedUpdates = _findUpdates(repositories: repositories, localApps: signed)
+		var available: [String: InstalledAppUpdate] = [:]
+		for app in apps where app.distribution == .developer || app.distribution == .unknown {
+			guard let version = app.version else { continue }
+			let matches = signed.filter { copy in
+				guard copy.identifier == app.id, let localVersion = copy.version,
+					AppVersionOrder.compare(localVersion, version) == .orderedSame,
+					let team = app.teamID, let certificate = copy.certificate,
+					Storage.shared.getProvisionFileDecoded(for: certificate)?.TeamIdentifier.contains(team) == true else { return false }
+				return app.build.map { $0 == _build(of: copy) } ?? true
+			}
+			if matches.count == 1, let copy = matches.first, let uuid = copy.uuid, let update = linkedUpdates[uuid],
+				update.isConfirmedNewer {
+				available[app.id] = InstalledAppUpdate(available: update, signedCopy: copy)
+				continue
+			}
+			// Keep a known signed copy on its original source, including a renamed bundle ID.
+			if matches.contains(where: { Storage.shared.sourceMetadata(for: $0) != nil || $0.source != nil }) { continue }
+			for (source, repository) in repositories {
+				guard let url = source.sourceURL, let remote = repository.apps.first(where: { $0.id == app.id }),
+					let update = _candidate(remote, repository: repository, sourceURL: url, key: app.id,
+						localVersion: version, localBuild: app.build), update.isConfirmedNewer else { continue }
+				available[app.id] = InstalledAppUpdate(available: update, signedCopy: nil)
+				break
+			}
+		}
+		return available
+	}
+
 	private func _fetchRepositories(from sources: [AltSource]) async -> [(AltSource, ASRepository)] {
 		var repositories: [(AltSource, ASRepository)] = []
 		
@@ -192,42 +251,32 @@ final class UpdateManager: ObservableObject {
 					continue
 				}
 				
-				guard let remoteVersion = remoteApp.currentVersion, !remoteVersion.isEmpty else {
-					continue
-				}
-				
-				guard remoteVersion != sourceAppVersion else {
-					continue
-				}
-				
-				guard let downloadURL = remoteApp.currentDownloadUrl else {
-					continue
-				}
-				
-				guard let provenance = SourceAppProvenance(
-					sourceURL: sourceURL,
-					repository: repository,
-					app: remoteApp
-				) else {
-					continue
-				}
-				
-				foundUpdates[localUUID] = AppUpdate(
-					id: localUUID,
-					localUUID: localUUID,
-					localVersion: sourceAppVersion ?? localApp.version,
-					remoteVersion: remoteVersion,
-					appName: remoteApp.currentName,
-					bundleIdentifier: sourceAppIdentifier,
-					downloadURL: downloadURL,
-					sourceURL: sourceURL,
-					sourceProvenance: provenance
-				)
+				let localVersion = sourceAppVersion ?? localApp.version
+				let localBuild = localVersion == localApp.version && remoteApp.currentAppVersion?.build != nil
+					? _build(of: localApp) : nil
+				guard let update = _candidate(remoteApp, repository: repository, sourceURL: sourceURL,
+					key: localUUID, localVersion: localVersion, localBuild: localBuild),
+					update.versionOrder == nil || update.isConfirmedNewer else { continue }
+				foundUpdates[localUUID] = update
 				break
 			}
 		}
 		
 		return foundUpdates
+	}
+
+	private func _candidate(_ remote: ASRepository.App, repository: ASRepository, sourceURL: URL,
+		key: String, localVersion: String?, localBuild: String?) -> AppUpdate? {
+		guard let group = SourceAppProvenance(sourceURL: sourceURL, repository: repository, app: remote),
+			let remoteVersion = group.sourceAppVersion, !remoteVersion.isEmpty,
+			let downloadURL = group.sourceAppDownloadURL else { return nil }
+		return AppUpdate(id: key, localUUID: key, localVersion: localVersion, remoteVersion: remoteVersion,
+			appName: remote.currentName, bundleIdentifier: group.sourceAppIdentifier, downloadURL: downloadURL,
+			sourceURL: sourceURL, sourceProvenance: group, localBuild: localBuild, remoteBuild: remote.currentAppVersion?.build)
+	}
+
+	private func _build(of app: AppInfoPresentable) -> String? {
+		Storage.shared.getAppDirectory(for: app).flatMap { Bundle(url: $0) }?.infoDictionary?["CFBundleVersion"] as? String
 	}
 	
 	private func _matchesStoredRepository(

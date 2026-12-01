@@ -40,13 +40,13 @@ final class ZsignHandler {
 	}
 	
 	func sign() async throws {
-		guard let cert = _certificate else {
-			throw SigningFileHandlerError.missingCertifcate
-		}
-
-		guard let profile = Storage.shared.getFile(.provision, from: cert),
-			let key = Storage.shared.getFile(.certificate, from: cert) else {
-			throw SigningFileHandlerError.missingCertifcate
+		let (profile, key, password) = try await MainActor.run {
+			guard let cert = _certificate, !cert.isDeleted,
+				let profile = Storage.shared.getFile(.provision, from: cert),
+				let key = Storage.shared.getFile(.certificate, from: cert) else {
+				throw SigningFileHandlerError.missingCertifcate
+			}
+			return (profile, key, cert.password ?? "")
 		}
 		let directory = FileManager.default.temporaryDirectory.appendingPathComponent("BundleSigning-" + UUID().uuidString)
 		defer { try? FileManager.default.removeItem(at: directory) }
@@ -54,7 +54,7 @@ final class ZsignHandler {
 		warnings = plan.warnings
 		guard Zsign.sign(
 			appPath: _appUrl.path, provisionPath: profile.path, p12Path: key.path,
-			p12Password: cert.password ?? "", removeProvision: _options.removeProvisioning,
+			p12Password: password, removeProvision: _options.removeProvisioning,
 			bundleSettings: plan.settings
 		) else { throw SigningFileHandlerError.signFailed }
 	}

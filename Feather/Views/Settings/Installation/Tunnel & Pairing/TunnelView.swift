@@ -46,8 +46,8 @@ struct TunnelView: View {
 							if !HeartbeatManager.shared.checkSocketConnection().isConnected {
 								DispatchQueue.main.async {
 									UIAlertController.showAlertWithOk(
-										title: "Socket",
-										message: "Unable to connect to TCP. Make sure you have loopback VPN enabled and you are on WiFi or Airplane mode."
+										title: .localized("Device Connection"),
+										message: .localized("Feather could not reach the device. Check LocalDevVPN and Wi-Fi and try again.")
 									)
 								}
 							}
@@ -62,7 +62,7 @@ struct TunnelView: View {
 				}
 				if isLocalDevVpnAvailable {
 					Button(.localized("Connect to LocalDevVPN"), systemImage: "link") {
-						UIApplication.open("localdevvpn://enable?scheme=feather")
+						UIApplication.open(DeviceConnection.vpnURL)
 					}
 				} else {
 					Button(.localized("Download LocalDevVPN"), systemImage: "arrow.down.app") {

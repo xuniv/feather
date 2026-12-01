@@ -10,7 +10,7 @@ struct OriginalIPAMetadata: Sendable {
     let version: String
 
     struct Failure: LocalizedError {
-        var errorDescription: String? { "Choose an iOS IPA containing one main app with a valid bundle identifier and build version." }
+        var errorDescription: String? { NSLocalizedString("Choose an iOS IPA containing one main app with a valid bundle identifier and build version.", comment: "") }
     }
 
     static func read(_ url: URL) throws -> Self {

@@ -34,7 +34,7 @@ final class LocalTLSAuthority {
         if files.allSatisfy({ manager.fileExists(atPath: $0.path) }) { return }
         guard let identity = CreateLocalTLSIdentity(),
               let certificate = identity["certificate"], let key = identity["key"], let authority = identity["authority"] else {
-            throw EntitlementPolicy.Failure(message: "Could not generate the local installation certificate.")
+            throw EntitlementPolicy.Failure(message: .localized("Could not generate the local installation certificate."))
         }
         try manager.createDirectory(at: directory, withIntermediateDirectories: true,
             attributes: [.posixPermissions: 0o700, .protectionKey: FileProtectionType.completeUntilFirstUserAuthentication])
@@ -59,7 +59,7 @@ final class LocalTLSAuthority {
             LocalTLSCertificateMatchesHost(pem, $0)
         }
         guard !hosts.isEmpty else {
-            throw InstallationTransport.Failure(message: "The local certificate has no supported localhost identity. Reset Local CA, then install and trust the replacement profile.")
+            throw InstallationTransport.Failure(message: .localized("The local certificate has no supported localhost identity. Reset Local CA, then install and trust the replacement profile."))
         }
         return hosts
     }
@@ -82,13 +82,16 @@ final class LocalTLSAuthority {
         guard !certificates.isEmpty,
               SecTrustCreateWithCertificates(certificates as CFArray, SecPolicyCreateSSL(true, host as CFString), &trust) == errSecSuccess,
               let trust else {
-            throw InstallationTransport.Failure(message: "Could not read the local HTTPS certificate.")
+            throw InstallationTransport.Failure(message: .localized("Could not read the local HTTPS certificate."))
         }
         SecTrustSetNetworkFetchAllowed(trust, false)
         var trustError: CFError?
         guard SecTrustEvaluateWithError(trust, &trustError) else {
-            let reason = trustError.map { CFErrorCopyDescription($0) as String } ?? "Certificate trust evaluation failed."
-            throw InstallationTransport.Failure(message: "Local HTTPS trust check failed for \(host): \(reason) Install the CA profile belonging to this Feather installation and enable full trust in iOS Settings → General → About → Certificate Trust Settings.")
+            let reason = trustError.map { CFErrorCopyDescription($0) as String } ?? .localized("Certificate trust evaluation failed.")
+            throw InstallationTransport.Failure(message: .localized(
+                "Could not verify local HTTPS trust for %@. Install this Feather installation’s CA profile and enable full trust in iOS Settings → General → About → Certificate Trust Settings.\n%@",
+                arguments: host, reason
+            ))
         }
     }
 
@@ -103,7 +106,7 @@ final class LocalTLSAuthority {
             "PayloadType": "Configuration", "PayloadVersion": 1,
             "PayloadIdentifier": payloadID, "PayloadUUID": UUID().uuidString,
             "PayloadDisplayName": "Feather Local Installation CA",
-            "PayloadDescription": "Allows HTTPS installation from Feather on this device. Enable full trust after installing.",
+            "PayloadDescription": String.localized("Allows HTTPS installation from Feather on this device. Enable full trust after installing."),
             "PayloadContent": [[
                 "PayloadType": "com.apple.security.root", "PayloadVersion": 1,
                 "PayloadIdentifier": payloadID + ".root", "PayloadUUID": UUID().uuidString,

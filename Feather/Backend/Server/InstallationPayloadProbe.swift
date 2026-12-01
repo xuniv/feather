@@ -16,7 +16,7 @@ enum InstallationPayloadProbe {
             try handle.seek(toOffset: 0)
             firstByte = try handle.read(upToCount: 1) ?? Data()
             guard size > 0, firstByte.count == 1 else {
-                throw InstallationTransport.Failure(message: "The generated IPA file is empty.")
+                throw InstallationTransport.Failure(message: NSLocalizedString("The generated IPA file is empty.", comment: ""))
             }
         }
     }
@@ -32,20 +32,20 @@ enum InstallationPayloadProbe {
 
     static func validateResponse(_ response: URLResponse, sample: Sample) throws {
         guard let http = response as? HTTPURLResponse else {
-            throw InstallationTransport.Failure(message: "The local IPA endpoint returned a non-HTTP response.")
+            throw InstallationTransport.Failure(message: NSLocalizedString("The local IPA server did not return an HTTP response.", comment: ""))
         }
         guard http.statusCode == 206 else {
-            throw InstallationTransport.Failure(message: "The local IPA range check returned HTTP \(http.statusCode), expected 206.")
+            throw InstallationTransport.Failure(message: String(format: NSLocalizedString("The local IPA server returned HTTP %d when a partial response (206) was expected.", comment: ""), http.statusCode))
         }
         let range = http.value(forHTTPHeaderField: "Content-Range")?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         guard range == "bytes 0-0/\(sample.size)" else {
-            throw InstallationTransport.Failure(message: "The local IPA range response does not match the generated file size.")
+            throw InstallationTransport.Failure(message: NSLocalizedString("The local IPA server reported a different file size from the generated IPA.", comment: ""))
         }
     }
 
     static func validateBody(_ data: Data, sample: Sample) throws {
         guard data == sample.firstByte else {
-            throw InstallationTransport.Failure(message: "The local IPA range response does not match the generated file bytes.")
+            throw InstallationTransport.Failure(message: NSLocalizedString("The local IPA server response does not match the generated file.", comment: ""))
         }
     }
 
@@ -64,7 +64,7 @@ enum InstallationPayloadProbe {
         var data = Data()
         for try await byte in bytes {
             guard data.isEmpty else {
-                throw InstallationTransport.Failure(message: "The local IPA range response exceeded the one-byte probe limit.")
+                throw InstallationTransport.Failure(message: NSLocalizedString("The local IPA server sent more data than the one-byte check requested.", comment: ""))
             }
             data.append(byte)
         }
