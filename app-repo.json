@@ -14,6 +14,14 @@
       "tintColor": "848ef9",
       "versions": [
         {
+          "version": "2.9.10",
+          "date": "2026-12-01T12:26:27Z",
+          "size": 13854621,
+          "sha256": "0bd58542c5685647bcdb9792723b12b5f77edf3bf76c71ba1aa45a978d1b212b",
+          "downloadURL": "https://github.com/xuniv/feather/releases/download/v2.9.0-10/Feather-unsigned.ipa",
+          "localizedDescription": "Feather fork 2.9.0-10. Switch installation methods in the Library, browse installed apps in Tools, and automatically re-sign and install source updates. Includes English and Korean UI improvements."
+        },
+        {
           "version": "2.9.9",
           "date": "2026-11-24T09:39:53Z",
           "size": 13745309,
