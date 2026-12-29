@@ -14,6 +14,14 @@
       "tintColor": "848ef9",
       "versions": [
         {
+          "version": "2.10.11",
+          "date": "2026-12-29T07:42:57Z",
+          "size": 13949236,
+          "sha256": "d1bcb6685e776ac808ee1e32f268fe4187a93d117fb2edca60a850c2798aa0ae",
+          "downloadURL": "https://github.com/xuniv/feather/releases/download/v2.10.1-11/Feather-unsigned.ipa",
+          "localizedDescription": "Feather fork 2.10.1-11. Install original IPAs with iDevice to preserve App Store purchases, upgrade in place, and check the installed build and purchase record. Includes upstream 2.10.1 and translation updates."
+        },
+        {
           "version": "2.9.10",
           "date": "2026-12-01T12:26:27Z",
           "size": 13854621,
@@ -96,10 +104,11 @@
         "https://github.com/khcrysalis/Feather/blob/v1.x/Images/Sign.png?raw=true",
         "https://github.com/khcrysalis/Feather/blob/v1.x/Images/Store.png?raw=true"
       ],
-      "version": "2.9.7",
-      "versionDate": "2026-11-24T07:10:39Z",
-      "size": 14603836,
-      "downloadURL": "https://github.com/xuniv/feather/releases/download/v2.9.0-7/Feather-unsigned.ipa"
+      "version": "2.10.11",
+      "versionDate": "2026-12-29T07:42:57Z",
+      "size": 13949236,
+      "downloadURL": "https://github.com/xuniv/feather/releases/download/v2.10.1-11/Feather-unsigned.ipa",
+      "sha256": "d1bcb6685e776ac808ee1e32f268fe4187a93d117fb2edca60a850c2798aa0ae"
     }
   ],
   "news": [
