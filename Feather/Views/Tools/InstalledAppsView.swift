@@ -118,6 +118,14 @@ struct InstalledAppsView: View {
 				if let team = app.teamID { LabeledContent(.localized("Signing Team"), value: team) }
 				if let signer = app.signer { LabeledContent(.localized("Signing Identity"), value: signer) }
 			}
+			if let record = app.store, record.itemID != nil || record.isManifest {
+				Section(.localized("App Store")) {
+					if let id = record.itemID { LabeledContent(.localized("App Store ID"), value: id) }
+					if let version = record.versionID { LabeledContent(.localized("Store Version ID"), value: version) }
+					LabeledContent(.localized("Purchase Record"), value: _purchaseStatus(app, record))
+					if let url = record.productURL { Link(.localized("View in App Store"), destination: url) }
+				}
+			}
 			if let update = store.updates[app.id] {
 				Section(.localized("Update Available")) {
 					LabeledContent(.localized("Available Version"), value: update.available.remoteVersion)
@@ -144,6 +152,11 @@ struct InstalledAppsView: View {
 		}
 		.navigationTitle(app.name)
 		.navigationBarTitleDisplayMode(.inline)
+	}
+
+	private func _purchaseStatus(_ app: InstalledApp, _ record: StoreRecord) -> String {
+		if record.isManifest { return .localized("Server Installation") }
+		return record.hasStorePurchase && app.distribution == .appStore ? .localized("Confirmed") : .localized("Unconfirmed")
 	}
 
 	private func _distributionLabel(_ app: InstalledApp) -> String {

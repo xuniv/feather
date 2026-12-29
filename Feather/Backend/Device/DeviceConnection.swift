@@ -64,6 +64,23 @@ final class DeviceConnection: ObservableObject {
 		return apps.map { LocalAppMetadata.enrich($0) }
 	}
 
+	func installOriginal(_ item: OriginalIPAStore.Item,
+		progress: @escaping @MainActor @Sendable (OriginalIPAInstall.Stage) -> Void) async throws -> OriginalIPAInstall.Outcome {
+		guard !isConnecting, !_nativeCallInProgress else { throw DeviceConnectionError.busy }
+		isConnecting = true
+		defer { isConnecting = false }
+		let endpoint = try await _readyEndpoint(openVPN: true)
+		try Task.checkCancellation()
+		let cancellation = Progress(totalUnitCount: 0)
+		defer { cancellation.cancel() }
+		return try await _performDeviceCall(timeout: .seconds(1800)) {
+			try DeviceSession.installOriginal(endpoint, file: item.url, size: item.size, metadata: item.metadata,
+				cancellation: cancellation) { stage in
+					DispatchQueue.main.async { progress(stage) }
+				}
+		}
+	}
+
 	private func _readyEndpoint(openVPN: Bool) async throws -> DeviceSession.Endpoint {
 		let heartbeat = HeartbeatManager.shared
 		let endpoint = DeviceSession.Endpoint(host: heartbeat.ipAddress,
@@ -120,18 +137,24 @@ final class DeviceConnection: ObservableObject {
 		}
 	}
 
-	private func _performDeviceCall<T: Sendable>(_ call: @escaping @Sendable () throws -> T) async throws -> T {
+	private func _performDeviceCall<T: Sendable>(timeout duration: Duration = .seconds(20), _ call: @escaping @Sendable () throws -> T) async throws -> T {
 		guard !_nativeCallInProgress else { throw DeviceConnectionError.busy }
 		_nativeCallInProgress = true
 		let (results, result) = AsyncStream<Result<T, Error>>.makeStream(bufferingPolicy: .bufferingOldest(1))
-		Task.detached(priority: .userInitiated) {
+		// Remote pairing can use more stack than a Swift concurrency worker.
+		let thread = Thread {
 			let value = Result(catching: call)
-			await MainActor.run { self._nativeCallInProgress = false }
-			result.yield(value)
-			result.finish()
+			DispatchQueue.main.async {
+				self._nativeCallInProgress = false
+				result.yield(value)
+				result.finish()
+			}
 		}
+		thread.stackSize = 4 * 1024 * 1024
+		thread.qualityOfService = .userInitiated
+		thread.start()
 		let timeout = Task {
-			try await Task.sleep(for: .seconds(20))
+			try await Task.sleep(for: duration)
 			result.yield(.failure(DeviceConnectionError.timedOut))
 			result.finish()
 		}

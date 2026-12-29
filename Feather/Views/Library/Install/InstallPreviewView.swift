@@ -44,13 +44,12 @@ struct InstallPreviewView: View {
 		self._installer = StateObject(wrappedValue: ServerInstaller(app: app, viewModel: viewModel))
 	}
 	
-    init(original: OriginalIPAStore.Item) {
+    init(serverOriginal original: OriginalIPAStore.Item) {
         self.app = original
         self.original = original
         self.isSharing = false
-        let method = InstallationMethod.current
-        self.__installationMethod = State(initialValue: method)
-        let model = InstallerStatusViewModel(isIdevice: method == .iDevice)
+        self.__installationMethod = State(initialValue: .server)
+        let model = InstallerStatusViewModel(isIdevice: false)
         self._viewModel = StateObject(wrappedValue: model)
         let metadata = InstallationTransport.Metadata(identifier: original.metadata.identifier,
             name: original.metadata.name, version: original.metadata.build)

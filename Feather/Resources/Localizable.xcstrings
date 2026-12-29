@@ -28000,6 +28000,567 @@
           }
         }
       }
+    },
+    "App Store ID" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Store ID"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Store 항목 ID"
+          }
+        }
+      }
+    },
+    "Checking Build and Purchase Record…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Checking Build and Purchase Record…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "빌드와 구매 기록 확인 중…"
+          }
+        }
+      }
+    },
+    "Checking Installed Version…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Checking Installed Version…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설치된 버전 확인 중…"
+          }
+        }
+      }
+    },
+    "Confirmed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirmed"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "확인됨"
+          }
+        }
+      }
+    },
+    "Could not transfer the original IPA. Check free space and keep the device VPN connected." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not transfer the original IPA. Check free space and keep the device VPN connected."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "원본 IPA를 전송하지 못했습니다. 저장 공간을 확인하고 VPN 연결을 유지해 주세요."
+          }
+        }
+      }
+    },
+    "Could not verify the existing app. Check the device connection and make sure the app is not offloaded." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not verify the existing app. Check the device connection and make sure the app is not offloaded."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기존 앱을 확인하지 못했습니다. 기기 연결을 확인하고, 앱 정리하기로 제거된 앱은 먼저 복원해 주세요."
+          }
+        }
+      }
+    },
+    "Included" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Included"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "포함됨"
+          }
+        }
+      }
+    },
+    "Install via Server" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Install via Server"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서버로 설치"
+          }
+        }
+      }
+    },
+    "Install with iDevice" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Install with iDevice"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iDevice로 설치"
+          }
+        }
+      }
+    },
+    "Installed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installed"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설치 완료"
+          }
+        }
+      }
+    },
+    "Installed build verified. Feather could not confirm the App Store purchase record. Automatic updates may be unavailable." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installed build verified. Feather could not confirm the App Store purchase record. Automatic updates may be unavailable."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설치한 빌드를 확인했습니다. App Store 구매 기록은 확인할 수 없어 자동 업데이트가 지원되지 않을 수 있습니다."
+          }
+        }
+      }
+    },
+    "Legacy Account Fields" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legacy Account Fields"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전 형식의 계정 정보"
+          }
+        }
+      }
+    },
+    "Minimum iOS Version" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minimum iOS Version"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최소 iOS 버전"
+          }
+        }
+      }
+    },
+    "Not Found" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not Found"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "찾을 수 없음"
+          }
+        }
+      }
+    },
+    "Purchase Metadata" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Purchase Metadata"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "구매 정보"
+          }
+        }
+      }
+    },
+    "Purchase Record" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Purchase Record"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "구매 기록"
+          }
+        }
+      }
+    },
+    "Server Installation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server Installation"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서버 설치"
+          }
+        }
+      }
+    },
+    "Store Version ID" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Store Version ID"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Store 버전 ID"
+          }
+        }
+      }
+    },
+    "The App Store metadata is damaged or belongs to another app. Download the original IPA again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The App Store metadata is damaged or belongs to another app. Download the original IPA again."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Store 정보가 손상되었거나 다른 앱의 정보와 섞여 있습니다. 원본 IPA를 다시 다운로드해 주세요."
+          }
+        }
+      }
+    },
+    "The IPA is older than the installed app or the versions cannot be compared. Choose the same or a newer version." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The IPA is older than the installed app or the versions cannot be compared. Choose the same or a newer version."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설치된 앱보다 이전 버전이거나 버전을 비교할 수 없습니다. 같은 버전 또는 더 최신 버전의 IPA를 선택해 주세요."
+          }
+        }
+      }
+    },
+    "The installed app and this IPA have different App Store IDs. Choose the original package for this app." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The installed app and this IPA have different App Store IDs. Choose the original package for this app."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설치된 앱과 이 IPA의 App Store 항목 ID가 다릅니다. 해당 앱의 원본 IPA를 선택해 주세요."
+          }
+        }
+      }
+    },
+    "The installed app changed during transfer. Check its version before retrying." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The installed app changed during transfer. Check its version before retrying."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "전송 중에 설치된 앱이 변경되었습니다. 버전을 확인한 후 다시 시도해 주세요."
+          }
+        }
+      }
+    },
+    "To restore a purchase record after a server installation, install the same or a newer IPA with iDevice. Server installation may prevent App Store updates." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To restore a purchase record after a server installation, install the same or a newer IPA with iDevice. Server installation may prevent App Store updates."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서버로 설치하면 App Store 업데이트를 받지 못할 수 있습니다. 구매 기록을 복원하려면 같은 버전 또는 더 최신 버전의 IPA를 iDevice로 다시 설치하세요."
+          }
+        }
+      }
+    },
+    "Transferring Original IPA…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transferring Original IPA…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "원본 IPA 전송 중…"
+          }
+        }
+      }
+    },
+    "Unconfirmed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unconfirmed"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "확인되지 않음"
+          }
+        }
+      }
+    },
+    "Update iOS to install this version." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update iOS to install this version."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 버전을 설치하려면 iOS를 업데이트하세요."
+          }
+        }
+      }
+    },
+    "Updated in Place" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Updated in Place"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기존 앱 업데이트 완료"
+          }
+        }
+      }
+    },
+    "Upgrading in Place…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Upgrading in Place…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기존 앱 업데이트 중…"
+          }
+        }
+      }
+    },
+    "Use iDevice for App Store updates. Feather transfers the original IPA and its license without re-signing. You need this device’s pairing file and a loopback VPN." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use iDevice for App Store updates. Feather transfers the original IPA and its license without re-signing. You need this device’s pairing file and a loopback VPN."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Store 업데이트를 받으려면 iDevice로 설치하세요. 원본 IPA와 라이선스를 재서명 없이 그대로 전송합니다. 이 기기의 페어링 파일과 루프백 VPN이 필요합니다."
+          }
+        }
+      }
+    },
+    "View in App Store" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View in App Store"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Store에서 보기"
+          }
+        }
+      }
+    },
+    "iOS accepted the request, but Feather could not confirm the installed build. Check the app before retrying." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS accepted the request, but Feather could not confirm the installed build. Check the app before retrying."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS가 설치 요청을 받았지만 설치된 빌드를 확인하지 못했습니다. 다시 시도하기 전에 앱을 확인해 주세요."
+          }
+        }
+      }
+    },
+    "iOS did not confirm installation. Check the original license, device compatibility and installed version before retrying." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS did not confirm installation. Check the original license, device compatibility and installed version before retrying."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS에서 설치 완료를 확인하지 못했습니다. 원본 라이선스와 기기 호환성, 설치된 버전을 확인한 후 다시 시도해 주세요."
+          }
+        }
+      }
+    },
+    "iOS reports an App Store purchase record. Sign in with the purchasing account and enable App Updates in Settings. Apple determines when updates are available." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS reports an App Store purchase record. Sign in with the purchasing account and enable App Updates in Settings. Apple determines when updates are available."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS에서 App Store 구매 기록을 확인했습니다. 구매한 계정으로 로그인하고 설정에서 앱 업데이트를 켜세요. 업데이트 제공 시점은 Apple에서 결정합니다."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

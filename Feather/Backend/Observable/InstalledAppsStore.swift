@@ -11,6 +11,13 @@ final class InstalledAppsStore: ObservableObject {
 	@Published private(set) var connectionError: String?
 	@Published private(set) var updateMessage: String?
 
+	func invalidate() {
+		apps = nil
+		updates = [:]
+		connectionError = nil
+		updateMessage = nil
+	}
+
 	func refresh(openVPN: Bool) async {
 		guard !isRefreshing, !isChecking else { return }
 		isRefreshing = true

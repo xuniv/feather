@@ -9,7 +9,7 @@ struct ToolsView: View {
 			Form {
 				Section {
 					NavigationLink {
-						OriginalIPAView()
+						OriginalIPAView(onInstalled: _installedApps.invalidate)
 					} label: {
 						Label(.localized("Install Original IPA"), systemImage: "shippingbox")
 					}

@@ -36,3 +36,23 @@ expect(InstalledApp(base.merging(["ApplicationType": "System"]) { _, new in new 
 expect(InstalledApp(["CFBundleDisplayName": "No ID"]) == nil, "Require an installed bundle identifier")
 
 print("Update version and installed app metadata tests passed.")
+
+let receipt: [String: Any] = ["itemId": 321, "softwareVersionExternalIdentifier": "0456",
+    StoreRecord.purchaseKey: ["accountInfo": ["AppleID": "fixture@example.invalid"]]]
+let installedStore = app(["iTunesMetadata": receipt])
+expect(installedStore.distribution == .appStore, "Recognize a purchase read from the system")
+expect(installedStore.store?.productURL?.absoluteString == "https://apps.apple.com/app/id321", "Use a numeric App Store link")
+expect(installedStore.store?.versionID == "456", "Read the store version ID")
+expect(!String(reflecting: installedStore).contains("fixture@example.invalid"), "Never keep account details in installed apps")
+for format in [PropertyListSerialization.PropertyListFormat.xml, .binary] {
+    let data = try PropertyListSerialization.data(fromPropertyList: receipt, format: format, options: 0)
+    expect(app(["iTunesMetadata": data]).store == installedStore.store, "Read binary and XML purchase records")
+}
+let web = receipt.merging(["enterpriseInstallURL": "https://example.invalid"]) { _, new in new }
+expect(app(["iTunesMetadata": web]).store?.hasStorePurchase == false, "Do not equate manifest installs with purchases")
+expect(app(["iTunesMetadata": receipt, "IsTestFlight": true]).distribution == .testFlight, "Keep TestFlight distinct")
+expect(app(["iTunesMetadata": receipt, "IsDeveloperApp": true]).distribution == .developer, "Copied plist is not a store signature")
+for invalid: Any in [0, -1, "0", true, false, "/test", "1?account=1", 1.5, String(repeating: "9", count: 30)] {
+    expect(StoreRecord(["itemId": invalid])?.productURL == nil, "Reject invalid catalog ID")
+}
+print("App Store purchase metadata checks passed.")
