@@ -199,6 +199,23 @@ struct LibraryView: View {
 				SigningView(request: request) { _installAfterSigning = AnyApp(base: $0) }
 					.compatNavigationTransition(id: request.previousVersion?.uuid ?? request.app.uuid ?? "", ns: _namespace)
 			}
+			#if targetEnvironment(macCatalyst)
+			.fileImporter(
+				isPresented: $_isImportingPresenting,
+				allowedContentTypes: [.ipa, .tipa],
+				allowsMultipleSelection: true
+			) { result in
+				guard let urls = try? result.get() else { return }
+				for url in urls {
+					let id = "FeatherManualDownload_\(UUID().uuidString)"
+					let dl = downloadManager.startArchive(from: url, id: id)
+					if url.startAccessingSecurityScopedResource() {
+						dl.importCompletion = { _ in url.stopAccessingSecurityScopedResource() }
+					}
+					downloadManager.importPackageFile(at: url, for: dl)
+				}
+			}
+			#else
 			.sheet(isPresented: $_isImportingPresenting) {
 				FileImporterRepresentableView(
 					allowedContentTypes:  [.ipa, .tipa],
@@ -215,6 +232,7 @@ struct LibraryView: View {
 				)
 				.ignoresSafeArea()
 			}
+			#endif
 			.alert(.localized("Import from URL"), isPresented: $_isDownloadingPresenting) {
 				TextField(.localized("URL"), text: $_alertDownloadString)
 					.textInputAutocapitalization(.never)
